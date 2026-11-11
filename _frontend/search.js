@@ -43,6 +43,26 @@ function showGames() {
         gameList.appendChild(card);
     });
 }
+const searchToggle = document.getElementById('searchToggle');
+const gameSearch = document.getElementById('gameSearch');
+
+searchToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    
+    
+    const isHidden = gameSearch.classList.toggle('hidden');
+    
+   
+    if (!isHidden) {
+        gameSearch.focus();
+    }
+});
+
+document.addEventListener('click', (e) => {
+    if (window.innerWidth < 640 && !gameSearch.contains(e.target) && !searchToggle.contains(e.target)) {
+        gameSearch.classList.add('hidden');
+    }
+});
 
 search.addEventListener("input", showGames);
 

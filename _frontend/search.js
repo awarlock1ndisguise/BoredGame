@@ -11,6 +11,8 @@ const gameList = document.getElementById("gameList");
 function showGames() {
     gameList.innerHTML = "";
 
+
+
     const results = games.filter(game =>
         game.name.toLowerCase().includes(search.value.toLowerCase())
     );
@@ -64,6 +66,28 @@ document.addEventListener('click', (e) => {
     }
 });
 
-search.addEventListener("input", showGames);
+let searchTimer;
+
+search.addEventListener("input", () => {
+    showGames();
+
+    clearTimeout(searchTimer);
+
+    searchTimer = setTimeout(() => {
+        const name = search.value;
+
+        fetch("http://127.0.0.1:5000/api/games/search?name=" + encodeURIComponent(name))
+            .then(response => response.json())
+            .then(data => {
+                console.log("Search response:", data);
+            })
+            .catch(error => {
+                console.error("Search error:", error);
+            });
+    }, 300);
+});
+
 
 showGames();
+
+

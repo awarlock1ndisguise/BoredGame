@@ -24,14 +24,6 @@ CREATE TABLE STORE (
 );
 GO
 
-/* --- TEMPORARY STUB: only run this if Moontaha's COUNTRY table does not exist yet.
-       Delete it once her real table is in place. ---
-CREATE TABLE COUNTRY (
-    CountryID    INT IDENTITY(1,1) PRIMARY KEY,
-    CountryName  VARCHAR(100) NOT NULL UNIQUE
-);
-*/
-
 -- 2.3 GAME   (needs GAME_TYPE and COUNTRY to exist first)
 CREATE TABLE GAME (
     GameID           INT IDENTITY(1,1) NOT NULL,
@@ -425,7 +417,6 @@ JOIN COUNTRY c ON g.CountryID = c.CountryID
 GROUP BY c.CountryName
 ORDER BY NumGames DESC;
 
--- ---- Queries below need GAME_STORE (Nashitat) ----
 
 -- Q10. Stores that sell a given game
 SELECT s.StoreName, s.Website, gs.Price

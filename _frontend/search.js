@@ -1,11 +1,32 @@
 
-const games = [
-    { name: "Monopoly", category: "Family", players: "2-8", time: "60-180 min" },
-    { name: "UNO", category: "Card Game", players: "2-10", time: "15-30 min" },
-    { name: "Chess", category: "Strategy", players: "2", time: "30-60 min" },
-    { name: "Scrabble", category: "Word Game", players: "2-4", time: "60-90 min" },
-    { name: "Clue", category: "Mystery", players: "2-6", time: "45-60 min" }
-];
+let games = [];
+
+async function loadGames() {
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/games");
+
+        if (!response.ok) {
+            throw new Error("Could not load games");
+        }
+
+        const data = await response.json();
+
+        games = data.games.map(game => ({
+            id: game.id,
+            name: game.name,
+            description: game.description,
+            category: game.category || "Board Game",
+            players: `${game.minPlayers} - ${game.maxPlayers}`,
+            time: `${game.playTime} min`
+        }));
+
+        showGames();
+
+    } catch (error) {
+        console.error("Error loading games:", error);
+    }
+}
+
 
 const search = document.getElementById("gameSearch");
 const gameList = document.getElementById("gameList");
@@ -47,10 +68,18 @@ function showGames() {
                 🕒 ${game.time}
             </p>
 
-            <button class="text-purple-700 font-semibold mt-4">
-                View Game →
+            <button class="view-game-btn text-purple-700 font-semibold mt-4">
+                View Game
             </button>
         `;
+
+
+        const viewButton = card.querySelector(".view-game-btn");
+
+        viewButton.addEventListener("click", () => {
+            window.location.href = `GameDetails.html?id=${game.id}`;
+        });
+
 
         const heartButton = card.querySelector(".favorite-btn");
 
@@ -112,25 +141,45 @@ document.addEventListener("click", (e) => {
 let searchTimer;
 
 search.addEventListener("input", () => {
-    showGames();
-
     clearTimeout(searchTimer);
 
-    searchTimer = setTimeout(() => {
-        const name = search.value;
+    searchTimer = setTimeout(async () => {
+        const name = search.value.trim();
 
-        fetch(
-            "http://127.0.0.1:5000/api/games/search?name=" +
-            encodeURIComponent(name)
-        )
-            .then(response => response.json())
-            .then(data => {
-                console.log("Search response:", data);
-            })
-            .catch(error => {
-                console.error("Search error:", error);
-            });
+        if (!name) {
+            loadGames();
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/games/search?name=" +
+                encodeURIComponent(name)
+            );
+
+            if (!response.ok) {
+                throw new Error("Search failed");
+            }
+
+            const data = await response.json();
+
+            if (search.value.trim() !== name) return;
+
+            games = data.games.map(game => ({
+                id: game.id,
+                name: game.name,
+                category: game.category || "Board Game",
+                players: `${game.minPlayers} - ${game.maxPlayers}`,
+                time: `${game.playTime} min`
+            }));
+
+            showGames();
+
+        } catch (error) {
+            console.error("Search error:", error);
+        }
     }, 300);
 });
 
-showGames();
+loadGames();
+

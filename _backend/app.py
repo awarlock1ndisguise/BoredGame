@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.after_request
 def allow_frontend(response):
-    response.headers["Access-Control-Allow-Origin"] = "http://localhost:8000"
+    response.headers["Access-Control-Allow-Origin"] = "http://127.0.0.1:5500"
     return response
 
 @app.route("/")
@@ -14,26 +14,88 @@ def home():
 
 @app.route("/api/games")
 def get_games():
-    return jsonify({
-        "message": "Game retrieval route is working!",
-        "games": []
-    })
+    conn = None
+
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT
+                g.GAME_ID,
+                g.GameName,
+                g.Description,
+                g.MinPlayers,
+                g.MaxPlayers,
+                g.PlayTimeMinutes,
+                gt.TypeName
+            FROM GAME g
+            LEFT JOIN GAME_TYPE gt
+                ON g.GameTypeID = gt.GameTypeID
+            ORDER BY g.GameName
+        """)
+
+        games = []
+
+        for row in cursor.fetchall():
+            games.append({
+                "id": row[0],
+                "name": row[1],
+                "description": row[2],
+                "minPlayers": row[3],
+                "maxPlayers": row[4],
+                "playTime": row[5],
+                "category": row[6]
+            })
+
+        return jsonify({"games": games})
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    finally:
+        if conn is not None:
+            conn.close()
+
+
 
 @app.route("/api/games/search")
 def search_games():
     name = request.args.get("name", "").strip()
 
-    if not name:
-        return jsonify({
-            "message": "Please enter a game name.",
-            "games": []
-        }), 400
+    conn = None
 
-    return jsonify({
-        "search": name,
-        "games": []
-    })
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
 
+        cursor.execute(
+            "EXEC sp_SearchGames @SearchText=%s",
+            (name,)
+        )
+
+        games = []
+
+        for row in cursor.fetchall():
+            games.append({
+                "id": row[0],
+                "name": row[1],
+                "description": row[2],
+                "minPlayers": row[3],
+                "maxPlayers": row[4],
+                "playTime": row[5],
+                "category": row[6]
+            })
+
+        return jsonify({"games": games})
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    finally:
+        if conn is not None:
+            conn.close()
+
+            
 @app.route("/api/status")
 def status():
     try:

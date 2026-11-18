@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Details | BoardGame</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #F5DEB3;
+        }
+
+
+.elegant-title {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    color: #70418C;
+}
+
+
+    </style>
+</head>
+
+<body class="min-h-screen text-[#38313B]">
+
+    <!-- Header -->
+    <header class="bg-[#5B3FD4] border-b-4 border-[#F4B400]">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold tracking-tight text-white">
+                BoardGame
+            </h1>
+
+            <a href="GameLib.html"
+               class="text-sm font-medium text-white hover:text-yellow-300 transition">
+                Browse Games
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="max-w-6xl mx-auto px-6 py-14">
+
+        <a href="GameLib.html"
+           class="inline-block text-sm font-medium text-[#5D3675] hover:underline mb-8">
+            Back to Games
+        </a>
+
+        <!-- Game details card -->
+        <div class="bg-white rounded-3xl overflow-hidden grid md:grid-cols-2 border border-[#EAE5E9]"
+             style="box-shadow: 0 18px 55px rgba(65, 45, 75, 0.12);">
+
+            <!-- Game image area -->
+            <div class="bg-[#F2EDF4] min-h-[420px] flex items-center justify-center p-10 md:p-12">
+
+                <div class="w-full h-80 md:h-[390px] rounded-2xl bg-gradient-to-br from-[#EDE4F2] via-[#F7F0F4] to-[#E7E6E1] shadow-inner flex items-center justify-center">
+
+                    <span class="elegant-title text-3xl opacity-60">
+                        BoardGame
+                    </span>
+
+                </div>
+            </div>
+
+            <!-- Game information -->
+            <div class="p-8 md:p-12 lg:p-14 flex flex-col justify-center">
+
+                <!-- Category -->
+                <p id="gameCategory"
+                   class="text-[#9463AD] uppercase text-xs font-semibold tracking-[0.2em] mb-4">
+                </p>
+
+                <!-- Game title -->
+                <h2 id="gameName"
+                    class="elegant-title text-5xl md:text-6xl leading-tight mb-6">
+                    Game Name
+                </h2>
+
+                <!-- Description -->
+                <p id="gameDescription"
+                   class="text-[#706975] text-base leading-8 mb-9">
+                    Game description
+                </p>
+
+                <!-- Game statistics -->
+                <div class="grid grid-cols-2 gap-4 mb-10">
+
+                    <div class="bg-[#F7F6F3] rounded-2xl px-5 py-5">
+                        <p class="text-[11px] font-semibold tracking-widest text-[#948C95] mb-2">
+                            PLAYERS
+                        </p>
+
+                        <p id="gamePlayers"
+                           class="text-[#403347] font-semibold text-base">
+                        </p>
+                    </div>
+
+                    <div class="bg-[#F7F6F3] rounded-2xl px-5 py-5">
+                        <p class="text-[11px] font-semibold tracking-widest text-[#948C95] mb-2">
+                            PLAYING TIME
+                        </p>
+
+                        <p id="gameTime"
+                           class="text-[#403347] font-semibold text-base">
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Return button -->
+                <div>
+                    <a href="GameLib.html"
+                       class="inline-block bg-[#5D3675] text-white text-sm font-semibold px-8 py-4 rounded-xl hover:bg-[#47265E] transition-colors duration-200">
+                        Explore more games
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Database-connected JavaScript -->
+    <script src="gameDetails.js"></script>
+
+</body>
+</html>

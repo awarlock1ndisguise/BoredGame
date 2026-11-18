@@ -1,0 +1,4 @@
+_backend/.env
+_backend/.venv/
+_backend/__pycache__/
+T_DB_backup.SQL

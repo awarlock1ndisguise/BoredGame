@@ -8,6 +8,16 @@
     <!-- Fontawsome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+      }
+      .animate-float-1 { animation: floatSlow 3.5s ease-in-out infinite; }
+      .animate-float-2 { animation: floatSlow 4s ease-in-out 0.6s infinite; }
+      .animate-float-3 { animation: floatSlow 3.8s ease-in-out 1.2s infinite; }
+    </style>
     
     <!-- 
         '#F5DEB3', // Light Wheat
@@ -16,14 +26,23 @@
         '#DFD9D8', // Light Gray
         '#FFD700', // Gold
         '#E49B0F', // Dark Gold
+        '#FFFF00' // Neon Yellow
+        '#FFF9A6' // Pale Lemon
+        '#F5DEB3' // Light wheat
+        '#9D00FF' // Electric neon purple
+        '#6A0DAD' // deep royal purple
+        '#120024' // dark violet
+        '#1F003D' // deep indigo purple
+        ' #32174d' // Russian violet/ dark purple
+        '#6c3082' // Eminence (dark maroon-ish purple)
                         -->
     </head>
 
-    <body class="bg-[#F5DEB3]">
+    <body class="bg-[#120024]">
 
         <header class="relative z-50">
-            <nav class="fixed top-0 left-0 right-0 z-20 bg-[#5D3FD3] shadow-xl 
-            border-b-4 border-[#E49B0F]">
+            <nav class="sticky top-0 left-0 right-0 z-20 bg-[#6A0DAD] shadow-xl 
+            border-b-4 border-[#FFFF00]">
 
             <div class="max-w-7xl mx-auto">
                 
@@ -31,28 +50,28 @@
                 <div class="flex items-center justify-between py-6 ">
         
                     <div class="w-1/3 flex items-center justify-start px-3 sm:px-6">
-                    <a href="#toptop" class ="flex items-center h-10 w-10 rounded-full bg-white ">
+                    <a href="FrontPage.html" class ="flex items-center h-10 w-10 rounded-full bg-white ">
                         <span class="text-2xl font-semibold text-[#DFD9D8]">
                     <img src="" class="w-10 "></img></span>
                     </a>
 
                     <!-- Website name -->
                     <h1 class="hidden lg:inline text-2xl font-bold text-white ml-3 ">
-                        BoardGame
+                        BoredGame
                     </h1>
                 </div>
                     <!-- All Games -->
                     <div class="w-1/3 flex justify-center items-center gap-6">
                     
-                        <a href="GameLib.html" target="_blank" class="group relative inline-block text-md text-[#DFD9D8] 
-                            font-normal hover:text-[#FFD700] transition-colors">
+                        <a href="GameLib.html" class="group relative inline-block text-md text-[#DFD9D8] 
+                            font-normal hover:text-[#FFFF00] transition-colors">
 
                         <i class="fa-solid fa-dice w-4 lg:hidden md:hidden text-xl "></i> 
                         <span class="hidden md:inline">All Games</span>
 
-                        <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-yellow-400 transition-all duration-300
+                        <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300
                          ease-in-out group-hover:w-1/2 group-hover:left-0"></span>
-                         <span class="absolute bottom-0 right-1/2 w-0 h-0.5 bg-yellow-400 transition-all duration-300 
+                         <span class="absolute bottom-0 right-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300 
                         ease-in-out group-hover:w-1/2 group-hover:right-0"></span>
 
                         </a>
@@ -61,16 +80,16 @@
                   
                
                     
-                    <a href="" class="group relative inline-block text-md text-[#DFD9D8] 
-                    font-normal hover:text-[#FFD700] transition-colors">
+                    <a href="Favorites.html" class="group relative inline-block text-md text-[#DFD9D8] 
+                    font-normal hover:text-[#FFFF00] transition-colors">
                         
                         <i class="fa-solid fa-heart w-4 text-lg md:hidden lg:hidden"></i> 
                         <span class="hidden md:inline">Favorites</span>
                 
-                        <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-yellow-400 transition-all duration-300
+                        <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300
                          ease-in-out group-hover:w-1/2 group-hover:left-0"></span>
                 
-                        <span class="absolute bottom-0 right-1/2 w-0 h-0.5 bg-yellow-400 transition-all duration-300 
+                        <span class="absolute bottom-0 right-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300 
                         ease-in-out group-hover:w-1/2 group-hover:right-0"></span>
                     </a>
                 
@@ -86,12 +105,12 @@
                     <button 
                       id="loginDropdownLink" 
                       type="button" 
-                      class="flex items-center gap-2 font-semibold text-[#DFD9D8] hover:text-[#FFD700]
+                      class="flex items-center gap-2 font-semibold text-[#DFD9D8] hover:text-[#FFFF00]
                        transition-colors cursor-pointer group focus:outline-none"
                       aria-expanded="false"
                     >                     
-                      <span class="flex items-center justify-center w-8 h-8 rounded-full border-b-2 
-                      border-gray-300 group-hover:bg-white/10 group-hover:border-[#FFD700] transition-colors">
+                      <span class="flex items-center justify-center w-8 h-8 
+                    ">
                         <i class="fa-solid fa-user text-sm"></i>
                       </span>                       
                       <span class="hidden lg:inline">Log In</span>
@@ -103,9 +122,334 @@
                     <!-- Dropdown Card -->
                     <div 
                       id="loginDropdown" 
-                      class="hidden absolute right-0 top-12 z-50 w-64 p-4 rounded-xl 
-                      bg-[#4A32A8] border border-white/10 shadow-2xl transition-all"
+                      class=" absolute right-0 top-12 z-50 w-64 p-4 border-4 border border-[#FFFF00]
+                      bg-[#000000]  shadow-2xl transition-all shadow-[6px_6px_1px_#9D00FF]"
                     >
+                      <form class="space-y-3">
+                        <div>
+                          <label for="username" class="block text-xs font-bold font-mono uppercase 
+                          text-[#FFFF00] mb-1 drop-shadow-[2px_2px_0px_#9D00FF]">
+                            Username</label>
+                          <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="Enter username" 
+                            class="w-full font-mono font-semibold px-3 py-1.5 text-xs rounded-lg bg-white/10 border border-white/20 
+                            text-[#FFFF00] placeholder-gray-400 focus:outline-none focus:ring-2 
+                            focus:ring-[#FFD700] uppercase"
+                          >
+                        </div>
+                  
+                        <div>
+                          <label for="password" class="block text-xs font-bold font-mono uppercase text-[#FFFF00] 
+                          mb-1 drop-shadow-[2px_2px_0px_#9D00FF]">Password</label>
+                          <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="••••••••" 
+                            class="w-full px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/10 border border-white/20 
+                            text-[#FFFF00] placeholder-gray-400 focus:outline-none focus:ring-2 
+                            focus:ring-[#FFD700]">
+                        </div>
+                  
+                        <button 
+                          type="submit" 
+                          class="w-full py-2 text-sm font-semibold text-black bg-[#FFFF00] 
+                          hover:bg-[#e6c200] rounded-lg transition-colors shadow-md"
+                        >
+                          Sign In
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                  </li>
+            </div>
+              </div>
+            </div>
+          </nav>
+        </header>
+
+        <!-- Body of the web -->
+
+        <main class="py-4 sm:block px-4 min-h-screen max-w-7xl mx-auto">
+
+            <!-- Welcome banner : hidden-->
+          <div class=" hidden flex justify-center items-center py-5 tracking-widest">
+            <h1 class="text-3xl sm:text-4xl text-[#9D00FF] font-black uppercase
+            drop-shadow-[2px_2px_0px_#FFFF00]
+            underline underline-[#9D00FF] underline-offset-4
+            ">Welcome 
+            <span id="display-username"class="underline"></span> ! </h1>
+          </div>
+
+          <!-- Filter and game pics -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full py-6
+          font-mono">
+           
+            <div class="bg-[#32174d] border-4 border-[#FFFF00] shadow-[8px_8px_0px_#9D00FF]
+             flex flex-col justify-between">
+                
+                <!-- Classic Early-2000s Window Title Bar -->
+                <div class="bg-gradient-to-r from-[#6A0DAD] via-[#9D00FF] to-[#6A0DAD] border-b-4 border-[#FFFF00] px-4 py-2 flex items-center justify-between">
+                    <span class="text-[#FFFF00] font-black uppercase tracking-widest text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-dice text-white"></i> GAME_FINDER.EXE
+                    </span>
+                    <div class="flex gap-1.5">
+                        <span class="w-4 h-4 bg-[#FFF9A6] border-2 border-black text-black text-[10px] font-bold 
+                        flex items-center justify-center">_</span>
+                        <span class="w-4 h-4 bg-[#FFFF00] border-2 border-black text-black text-[10px] font-bold 
+                        flex items-center justify-center">X</span>
+                    </div>
+                </div>
+        
+                <div class="p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <!-- Header & Search Section -->
+                    <div>
+                        <h1 class="text-xl sm:text-2xl text-[#FFFF00] font-black uppercase tracking-wide 
+                        drop-shadow-[2px_2px_0px_#9D00FF]">
+                            &gt; What boardgame are we looking for today?_
+                        </h1>
+        
+                        <!-- Search Bar -->
+                        <div id="searchBar" class="mt-6">
+                            <div class="group flex items-center gap-2">
+                                <button 
+                                    id="searchToggle" 
+                                    type="button" 
+                                    class="p-2.5 bg-[#FFFF00] border-2 border-white shadow-[3px_3px_0px_#9D00FF] 
+                                    cursor-default"
+                                    aria-label="Search bar"
+                                >
+                                    <i class="fa-solid fa-magnifying-glass text-lg text-black"></i>
+                                </button>
+                                <input
+                                    type="text"
+                                    id="gameSearch"
+                                    placeholder="TYPE GAME NAME..."
+                                    class="w-full sm:w-64 px-4 py-2 bg-black text-[#FFF9A6] placeholder-[#9D00FF] font-bold 
+                                    border-2 border-[#FFFF00] shadow-[4px_4px_0px_#9D00FF] focus:outline-none 
+                                    focus:bg-[#1f003d] focus:border-white"
+                                />
+                            </div>
+                        </div>
+                    </div>
+        
+                    <!-- Divider -->
+                    <div class="flex items-center gap-4 my-1">
+                        <div class="h-1 flex-1 bg-[#9D00FF] border-y border-[#FFFF00]"></div>
+                        <span class="px-3 py-1 bg-[#FFFF00] text-black font-black uppercase tracking-widest border-2 
+                        border-white shadow-[3px_3px_0px_#9D00FF]">
+                            OR FILTER BY
+                        </span>
+                        <div class="h-1 flex-1 bg-[#9D00FF] border-y border-[#FFFF00]"></div>
+                    </div>
+        
+                    <!-- Filter Options -->
+                    <div class="space-y-6 bg-black/60 p-4 border-2 border-dashed border-[#9D00FF]">
+                        
+                        <!-- Players List -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-black text-white uppercase tracking-wider bg-[#6A0DAD] px-2 py-0.5 border 
+                            border-[#FFFF00]">
+                                Players:
+                            </span>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="players" value="1-3" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] 
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                                active:translate-y-[2px] transition-all">
+                                    1-3 people
+                                </span>
+                            </label>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="players" value="4-6" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] 
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] active:translate-y-[2px] 
+                                transition-all">
+                                    4-6 people
+                                </span>
+                            </label>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="players" value="7+" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] 
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                                active:translate-y-[2px] transition-all">
+                                    7+ people
+                                </span>
+                            </label>
+                        </div>
+        
+                        <!-- Difficulty List -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-black text-white uppercase tracking-wider bg-[#6A0DAD] px-2 py-0.5 border 
+                            border-[#FFFF00]">
+                                Difficulty:
+                            </span>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="difficulty" value="Easy" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] 
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] active:translate-y-[2px] 
+                                transition-all">
+                                    Easy
+                                </span>
+                            </label>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="difficulty" value="Medium" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00] 
+                                peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                                active:translate-y-[2px] transition-all">
+                                    Medium
+                                </span>
+                            </label>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="difficulty" value="Hard" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                                 peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                                 active:translate-y-[2px] transition-all">
+                                    Hard
+                                </span>
+                            </label>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="difficulty" value="Extreme" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00] 
+                                peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                                active:translate-y-[2px] transition-all">
+                                    Extreme
+                                </span>
+                            </label>
+                        </div>
+        
+                        <!-- Duration List -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-black text-white uppercase tracking-wider bg-[#6A0DAD] px-2 py-0.5 border 
+                            border-[#FFFF00]">
+                                Duration:
+                            </span>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="duration" value="0-30" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00] 
+                                peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                                active:translate-y-[2px] transition-all">
+                                    0-30 mins
+                                </span>
+                            </label>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="duration" value="31-60" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00] 
+                                peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                                active:translate-y-[2px] transition-all">
+                                    31-60 mins
+                                </span>
+                            </label>
+        
+                            <label class="cursor-pointer">
+                                <input type="radio" name="duration" value="61+" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black 
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                                 peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                 active:translate-y-[2px] transition-all">
+                                    61+ mins
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+          </div>
+
+          <!-- Pictures -->
+<div class="flex justify-center items-center py-12 sm:py-24">
+  
+  <div class="group relative w-64 h-64 flex justify-center 
+  items-center cursor-pointer">
+    
+    <!-- Moose Master -->
+    <div class="relative z-10 animate-float-1 transition-transform duration-300 ease-out 
+    group-hover:-translate-y-4 group-hover:scale-105">
+      <img 
+        class="w-80 sm:w-80 h-auto drop-shadow-[6px_6px_0px_#FFFF00]" 
+        src="MooseMaster.png" 
+        alt="Moose Master"
+      >
+    </div>
+
+    <!-- Uno -->
+    <div class="absolute -top-28 -left-16 z-20 animate-float-2 transition-all duration-300 ease-out 
+    -rotate-12 group-hover:-rotate-[18deg] group-hover:-translate-x-5 group-hover:-translate-y-2 
+    hover:!z-40 hover:!scale-110">
+      <img 
+        class="w-36 sm:w-40 h-auto drop-shadow-[5px_5px_0px_#FFFF00]" 
+        src="Uno.png" 
+        alt="Uno"
+      >
+    </div>
+
+    <!-- Jenga -->
+    <div class="absolute -bottom-16 -right-16 z-30 animate-float-3 transition-all duration-300 ease-out 
+    rotate-12 group-hover:rotate-[18deg] group-hover:translate-x-5 group-hover:-translate-y-2 hover:!z-40 
+    hover:!scale-110">
+      <img 
+        class="w-60 sm:w-44 h-auto drop-shadow-[2px_2px_0px_#FFFF00]" 
+        src="Jenga.png" 
+        alt="Jenga"
+      >
+    </div>
+
+  </div>
+</div>
+
+<!-- Add more games button -->
+  <button
+    id="addGameBtn"
+    type="button"
+    aria-label="Add new boardgame"
+    class="group fixed bottom-10 sm:right-20 right-12 z-50 flex items-center justify-center w-14 h-14 rounded-full 
+           bg-[#FFFF00] text-black border-4 border-black shadow-[5px_5px_0px_#9D00FF] 
+          hover:bg-[#9D00FF] hover:text-[#FFFF00] hover:border-[#FFFF00] hover:shadow-[5px_5px_0px_#FFFF00] 
+          active:translate-x-[2px] active:translate-y-[2px] transition-all cursor-pointer font-mono">
+   <!-- Icon -->
+    <i class="fa-solid fa-plus text-2xl transition-transform duration-300 group-hover:rotate-90"></i>
+
+    <!-- Hover -->
+    <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 
+                absolute right-16 whitespace-nowrap px-3 py-1 bg-[#32174d] text-[#FFFF00] 
+                text-xs font-black uppercase tracking-wider border-2 border-[#FFFF00] 
+                shadow-[3px_3px_0px_#9D00FF]">
+      + Add Game
+    </span>
+  </button>
+
+  <div id="addNewGame">
+    <button class=" absolute right-28 bottom-28 z-50 w-half h-84 p-4 rounded-sm 
+                      bg-black border border-[#9D00FF] border-4 shadow-2xl transition-all
+                      shadow-[5px_5px_0px_#FFFF00]"
+                    >
+                    <h1 class="text-xl sm:text-2xl text-[#FFFF00] font-black uppercase tracking-wide 
+                        drop-shadow-[2px_2px_0px_#9D00FF]">
+                            &plus; What new boardgames are we adding today?...
+                        </h1>
+
                       <form class="space-y-3">
                         <div>
                           <label for="username" class="block text-xs font-medium text-[#DFD9D8] mb-1">
@@ -139,61 +483,11 @@
                         >
                           Sign In
                         </button>
-                      </form>
-                    </div>
-                  </div>
-                  </li>
-            </div>
-              </div>
-            </div>
-          </nav>
-        </header>
 
-<main class="pt-40 px-6 min-h-screen">
-    <!--  Game list 
-    <div id="gameList" class="grid grid-cols-3 gap-6">
-    </div> -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full " >
-        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-200 overflow-y-auto 
-        flex flex-col justify-between">
-            <div class="items-center">
-                <h1 class="text-2xl text-black font-medium ">
-                    What boardgame are we looking for today? 
-                </h1>
-                <!-- Search Bar -->
-                <li id="searchBar" class="relative flex items-center"> 
-                
-                    <div class="group relative gap-2 flex items-center">
-                        <button 
-                        id="searchToggle" 
-                        type="button" 
-                        class="p-1 focus:outline-none cursor-pointer sm:cursor-default"
-                        aria-label="Toggle search bar"
-                    >
-                        <i class="fa-solid fa-magnifying-glass text-xl text-white 
-                        group-hover:text-[#FFD700] transition-colors"></i>
-                    </button>
-                    <input
-                        type="text"
-                        id="gameSearch"
-                        placeholder="Search games..."
-                        class="hidden sm:block absolute right-0 top-12 scale-95
-                         sm:static sm:top-auto sm:right-auto w-56 px-4 py-2 rounded-lg 
-                         text-black bg-purple-700 shadow-lg sm:shadow-none focus:outline-none 
-                         focus:ring-2 group-hover:ring-[#FFD700] z-50"
-                    
-                    ></i>
-                </div>
-                </li>
+  </div>
+      
 
-                
-                </p>
-            </div>
-        </div>
-
-    </div>
-
-</main>
+      </main>
 <script src="LogIn.js"></script>
 <script src="search.js"></script>
 

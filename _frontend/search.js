@@ -1,4 +1,3 @@
-
 let games = [];
 let currentView = "all";
 
@@ -81,27 +80,27 @@ if (currentView === "favorites" && results.length === 0) {
 
     const card = document.createElement("div");
 
-        card.className = "bg-white rounded-xl shadow-md p-5 relative";
+        card.className = "bg-[#dcd0ff] rounded shadow-[6px_6px_1px_#9D00FF] p-5 relative border border-4 border-black";
 
         card.innerHTML = `
             <button
                 type="button"
-                class="favorite-btn absolute top-0 right-5 w-12 h-16 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white flex items-start justify-center pt-4 shadow-md transition-colors duration-200"
+                class="favorite-btn absolute top-0 right-5 w-12 h-16 bg-[#FFFF00] hover:bg-[#7C3AED] text-white flex items-start justify-center pt-4 shadow-md transition-colors duration-200"
                 style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);"
                 aria-label="Add ${game.name} to favorites"
                 aria-pressed="${isSaved}"
             >
-                <i class="${isSaved ? 'fa-solid text-[#FF1493]' : 'fa-regular text-white'} fa-heart text-2xl transition-transform duration-200"
-                style="${isSaved ? '-webkit-text-stroke: 1px white;' : ''}">
+                <i class="${isSaved ? 'fa-solid text-black' : 'fa-regular text-white'} fa-heart text-2xl transition-transform duration-200"
+                style="${isSaved ? '-webkit-text-stroke: 1px black;' : ''}">
                 </i>
 
             </button>
 
-            <div class="h-40 bg-purple-100 rounded-lg mb-4"></div>
+            <div class="h-40 bg-purple-100 rounded-lg mb-4 border-2 border-purple-700"></div>
 
             <p class="text-sm text-purple-600">${game.category}</p>
 
-            <h2 class="text-xl font-bold mt-2">${game.name}</h2>
+            <h2 class="text-xl font-bold mt-2 text-black uppercase">${game.name}</h2>
 
             <p class="text-gray-500 mt-3">
                 👥 ${game.players} players
@@ -111,8 +110,19 @@ if (currentView === "favorites" && results.length === 0) {
                 🕒 ${game.time}
             </p>
 
-            <button class="view-game-btn text-purple-700 font-semibold mt-4">
-                View Game
+            <button class="view-game-btn group relative inline-flex text-purple-800
+               h-12 items-center underline justify-center overflow-hidden font-medium 
+               text-neutral-200">
+                
+               <span> About game</span>
+               
+               <div class="w-0 translate-x-[100%] pl-0 opacity-0 transition-all 
+               duration-200 group-hover:w-5 group-hover:translate-x-0 group-hover:pl-1 
+               group-hover:opacity-100">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+               
             </button>
         `;
 

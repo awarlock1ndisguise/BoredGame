@@ -114,6 +114,38 @@ def status():
             "error": str(e)
         }), 500
 
+#Sign in checks with sql row
+@app.route("/api/loginDropdown/", methods=['POST'])
+def login():
+    data = request.get_json()
+    username = data.get('username','')
+    password = data.get('password', '')
+
+    if not username or not password:
+        return jsonify({"success": False, "message":"Please enter correct usename and password"}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT USERNAME FROM USERS WHERE LOWER(USERNAME) = LOWER(?) AND LOWER(PASSWORD_HASH)= LOWER(?)"
+        (username, password)
+    )
+
+    user_row = cursor.fetchone()
+    conn.close()
+
+    if user_row:
+        return jsonify({
+            "success": True,
+            "username": user_row[0]
+        }), 200
+    else:
+        return jsonify({
+            "success" : False,
+            "message": "INVALID USERNAME OR PASSWORD"
+        }), 401
+
 
 
 @app.route("/api/favorites/<int:user_id>", methods=["GET"])

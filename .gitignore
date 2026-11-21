@@ -1,4 +1,8 @@
-_backend/.env
-_backend/.venv/
-_backend/__pycache__/
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
 T_DB_backup.SQL

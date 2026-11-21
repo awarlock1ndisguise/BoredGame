@@ -1,12 +1,7 @@
 let games = [];
-let currentView = "all";
 
-let favorites = JSON.parse(localStorage.getItem("favoriteGames") || "[]")
-    .map(String);
 
-function saveFavorites() {
-    localStorage.setItem("favoriteGames", JSON.stringify(favorites));
-}
+
 
 async function loadGames() {
     try {
@@ -45,38 +40,18 @@ const results = games.filter(game => {
     const matchesSearch = game.name.toLowerCase()
         .includes(search.value.toLowerCase());
 
-    const matchesFavorites =
-        currentView === "all" ||
-        favorites.includes(String(game.id));
-
-    return matchesSearch && matchesFavorites;
+return matchesSearch;
 });
 
 
 
-if (currentView === "favorites" && results.length === 0) {
-    gameList.innerHTML = `
-        <div class="col-span-full text-center py-20">
-            <i class="fa-regular fa-heart text-6xl text-[#FF1493] mb-6"></i>
-
-            <h2 class="text-2xl font-bold text-white mb-3">
-                No favorite games yet!
-            </h2>
-
-            <p class="text-[#DFD9D8]">
-                Browse games and click the heart to save your favorites.
-            </p>
-        </div>
-    `;
-    return;
-}
 
 
 
 
 
     results.forEach(game => {
-    const isSaved = favorites.includes(String(game.id));
+    const isSaved = isFavorite(game.id);
 
     const card = document.createElement("div");
 
@@ -90,8 +65,8 @@ if (currentView === "favorites" && results.length === 0) {
                 aria-label="Add ${game.name} to favorites"
                 aria-pressed="${isSaved}"
             >
-                <i class="${isSaved ? 'fa-solid text-black' : 'fa-regular text-white'} fa-heart text-2xl transition-transform duration-200"
-                style="${isSaved ? '-webkit-text-stroke: 1px black;' : ''}">
+               <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart text-2xl transition-transform duration-200"
+                style="color: ${isSaved ? '#FF0000' : '#FFFFFF'};">
                 </i>
 
             </button>
@@ -138,16 +113,7 @@ if (currentView === "favorites" && results.length === 0) {
 
 
 heartButton.addEventListener("click", () => {
-    const gameId = String(game.id);
-
-    if (favorites.includes(gameId)) {
-        favorites = favorites.filter(id => id !== gameId);
-    } else {
-        favorites.push(gameId);
-    }
-
-    saveFavorites();
-    showGames();
+    toggleFavorite(game.id);
 });
 
 
@@ -222,61 +188,3 @@ search.addEventListener("input", () => {
 });
 
 loadGames();
-
-
-const favoritesLink = document.getElementById("favoritesLink");
-
-favoritesLink.addEventListener("click", (event) => {
-    event.preventDefault();
-
-    currentView = "favorites";
-    updateNavigation();
-    search.value = "";
-
-    loadGames();
-});
-
-
-
-function updateNavigation() {
-    const allGamesLink = document.getElementById("allGamesLink");
-    const favoritesLink = document.getElementById("favoritesLink");
-
-    [allGamesLink, favoritesLink].forEach(link => {
-        link.classList.remove(
-            "text-[#FFFF00]",
-            "underline",
-            "underline-offset-4",
-            "decoration-2"
-        );
-        link.classList.add("text-[#DFD9D8]");
-    });
-
-    const activeLink = currentView === "all"
-        ? allGamesLink
-        : favoritesLink;
-
-    activeLink.classList.remove("text-[#DFD9D8]");
-    activeLink.classList.add(
-        "text-[#FFFF00]",
-        "underline",
-        "underline-offset-4",
-        "decoration-2"
-    );
-}
-
-
-const allGamesLink = document.getElementById("allGamesLink");
-
-allGamesLink.addEventListener("click", (event) => {
-    event.preventDefault();
-
-    currentView = "all";
-    updateNavigation();
-    search.value = "";
-
-    loadGames();
-});
-
-
-updateNavigation();

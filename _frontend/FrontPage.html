@@ -486,8 +486,8 @@
     </span>
   </button>
 
-  <div id="addNewGame">
-    <button class="fixed right-28 bottom-16 z-50 w-half h-84 p-4 rounded-sm 
+  <div id="addNewGame"
+          class="fixed right-28 bottom-16 z-50 max-w-2xl max-h-[85vh] p-4 rounded-sm 
                       bg-black border border-[#9D00FF] border-4 shadow-2xl 
                       transition-all
                       shadow-[5px_5px_0px_#FFFF00]"
@@ -632,17 +632,17 @@
 
                           <!-- Add Game type -->
                       
-                        <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex flex-col sm:flex-row sm:items-start gap-3 ">
 
-                          <div class="flex justify-center items-center h-10 w-fit bg-[#FFF9A6]
-                          border border-black border-2
+                          <div class="shrink-0 flex justify-center items-center h-10 w-fit bg-[#FFF9A6]
+                          border border-black border-2 
                           drop-shadow-[3px_3px_0px_#9D00FF]
                             ">
-                            <div class="py-3 p-2 uppercase font-bold font-mono">
+                            <div class="py-4 p-3 uppercase font-bold font-mono">
                                 Game Type:
                             </div>
                         </div>
-                        <div class="space-y-3">
+                        <div class="flex flex-wrap gap-3">
                               <label class="cursor-pointer">
                                   <input type="radio" name="GameType" value="Mystery" class="peer sr-only" />
                                   <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black 
@@ -668,30 +668,78 @@
                               </label>
           
                               <label class="cursor-pointer">
-                                  <input type="radio" name="GameType" value="Family" class="peer sr-only" />
+                                  <input type="radio" name="GameType" value="Card" class="peer sr-only" />
                                   <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black 
                                   shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
                                   peer-checked:border-black peer-checked:border-4 
                                   peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
                                   peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
                                   active:translate-y-[2px] transition-all">
-                                      Family
+                                      Card
                                   </span>
                               </label>
 
                               <label class="cursor-pointer">
-                                <input type="radio" name="GameType" value="Card" class="peer sr-only" />
+                                <input type="radio" name="GameType" value="Family" class="peer sr-only" />
                                 <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black 
                                 shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
                                 peer-checked:border-black peer-checked:border-4 
                                 peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
                                 peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
                                 active:translate-y-[2px] transition-all">
-                                    Card
+                                    Family
                                 </span>
                             </label>
-                            </div>
-                          </div>
+
+                            <label class="cursor-pointer">
+                              <input type="radio" name="GameType" value="Party" class="peer sr-only" />
+                              <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black 
+                              shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                              peer-checked:border-black peer-checked:border-4 
+                              peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                              peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                              active:translate-y-[2px] transition-all">
+                                  Party
+                              </span>
+                          </label>
+
+                          <label class="cursor-pointer">
+                            <input type="radio" name="GameType" value="Cooperative" class="peer sr-only" />
+                            <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black 
+                            shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                            peer-checked:border-black peer-checked:border-4 
+                            peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                            peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                            active:translate-y-[2px] transition-all">
+                                Cooperative
+                            </span>
+                        </label>
+
+                        <label class="cursor-pointer">
+                          <input type="radio" name="GameType" value="Trivia" class="peer sr-only" />
+                          <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black 
+                          shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                          peer-checked:border-black peer-checked:border-4 
+                          peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                          peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                          active:translate-y-[2px] transition-all">
+                              Trivia
+                          </span>
+                      </label>
+
+                      <label class="cursor-pointer">
+                        <input type="radio" name="GameType" value="Dexterity" class="peer sr-only" />
+                        <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black 
+                        shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                        peer-checked:border-black peer-checked:border-4 
+                        peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] 
+                        peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] 
+                        active:translate-y-[2px] transition-all">
+                            Dexterity
+                        </span>
+                    </label>
+                  </div>
+                </div>
 
 
                           <div class="flex items-center gap-3">

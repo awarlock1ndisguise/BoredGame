@@ -214,6 +214,62 @@ def get_favorites(user_id):
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+
+## ADD NEW GAME INTO SQL 
+
+@app.route('/api/games', methods=['POST'])
+def add_game():
+    data = request.get_json()
+
+    name = (data.get("name") or "").strip()
+    players = (data.get("players") or "").strip()       
+    duration = (data.get("duration") or "").strip()     
+    game_type = (data.get("type") or "").strip()        
+    country = (data.get("country") or "Unknown").strip()
+    description = (data.get("description") or "").strip()
+    rules = (data.get("rules") or "").strip()
+
+    if not all([name, players, duration, game_type, description, rules]):
+        return jsonify({"error": "All fields are required"}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        # 1. Look up TYPE_ID from Game Type table
+        cursor.execute("SELECT TYPE_ID FROM GAME_TYPE WHERE TypeName = ?", (game_type,))
+        type_row = cursor.fetchone()
+        if not type_row:
+            cursor.execute("INSERT INTO GAME_TYPE (TypeName) OUTPUT INSERTED.TYPE_ID VALUES (?)", (game_type,))
+            type_id = cursor.fetchone()[0]
+        else:
+            type_id = type_row[0]
+
+        # 2. Look up COUNTRY_ID from Country table
+        cursor.execute("SELECT COUNTRY_ID FROM COUNTRY WHERE COUNTRY_NAME = ?", (country,))
+        country_row = cursor.fetchone()
+        if not country_row:
+            cursor.execute("INSERT INTO COUNTRY (COUNTRY_NAME) OUTPUT INSERTED.COUNTRY_ID VALUES (?)", (country,))
+            country_id = cursor.fetchone()[0]
+        else:
+            country_id = country_row[0]
+
+        # 3. Insert the new game into GAME 
+        cursor.execute("""
+            INSERT INTO GAME (GameName, Description, Rules, Players, PlayTimeMinutes, TYPE_ID, COUNTRY_ID)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (name, description, rules, players, duration, type_id, country_id))
+
+        conn.commit()
+        return jsonify({"message": "Game added successfully"}), 201
+
+    except Exception as e:
+        conn.rollback()
+        return jsonify({"error": str(e)}), 500
+
+    finally:
+        conn.close()
 
 
 

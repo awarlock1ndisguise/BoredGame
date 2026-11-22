@@ -233,7 +233,7 @@ def add_game():
     if not all([name, players, duration, game_type, description, rules]):
         return jsonify({"error": "All fields are required"}), 400
 
-    conn = get_db_connection()
+    conn = get_connection()
     cursor = conn.cursor()
 
     try:
@@ -276,7 +276,7 @@ def add_game():
 
 @app.route('/api/games/<int:game_id>/comments', methods=['GET'])
 def get_comments(game_id):
-    conn = get_db_connection()
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -307,7 +307,7 @@ def add_comment(game_id):
     if not text:
         return jsonify({"error": "Comment cannot be empty"}), 400
 
-    conn = get_db_connection()
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""

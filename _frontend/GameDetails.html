@@ -255,7 +255,45 @@
                     Game rules will appear here.
                   </p>
                 </div>
-              
+
+                   <!-- Comment Section -->
+                <section class="w-full max-w-lg mx-auto ">
+                  <div class="bg-purple-200 rounded-xl shadow-[4px_4px_1px_#9D00FF] border-2 border-black p-4">
+                      
+                    
+                      <div class="flex items-center justify-between border-b border-purple-200 pb-2 mb-3">
+                          <h3 class="text-base font-bold text-black flex items-center gap-1.5">
+                              <i class="fa-solid fa-comments text-purple-700 text-sm"></i> Comments
+                          </h3>
+                          <span id="commentCount" class="px-2 py-0.5 bg-purple-100 text-purple-800 text-xs font-bold rounded-full border border-purple-300">
+                              0
+                          </span>
+                      </div>
+
+                      <!-- Input + Send Form -->
+                      <form id="commentForm" class="flex items-center gap-2 mb-4">
+                          <input
+                              type="text"
+                              id="commentText"
+                              required
+                              placeholder="Write a comment..."
+                              class="flex-1 px-3 py-1.5 text-sm bg-white text-gray-900 placeholder-purple-400 rounded-lg border border-purple-300 focus:outline-none focus:border-purple-700"
+                          />
+                          <button
+                              type="submit"
+                              class="px-4 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors cursor-pointer shrink-0"
+                          >
+                              Send
+                          </button>
+                      </form>
+
+                    
+                      <div id="commentsList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                          <!-- Comments will load here -->
+                      </div>
+                  </div>
+                </section>
+
                 <!-- Return Button (Aligned inside the same container) -->
                 <div class="pt-2">
                   <a href="GameLib.html"
@@ -264,7 +302,6 @@
                     <span>Explore more games</span>
                   </a>
                 </div>
-              
               </div>
         </div>
         

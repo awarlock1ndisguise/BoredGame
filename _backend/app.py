@@ -148,8 +148,45 @@ def login():
             "message": "INVALID USERNAME OR PASSWORD"
         }), 401
 
+# Filter the game section 
+#this is with theo's current change file that only has the game tables
+@app.route('/api/games', methods=['GET'])
+def get_all_games():
+    conn = get_db_connection() 
+    cursor = conn.cursor()
 
+    cursor.execute("""
+        SELECT 
+            v.GAME_ID,
+            v.GameName,
+            v.Description,
+            g.Rules,
+            v.Players,
+            v.PlayTimeMinutes,
+            v.TypeName,
+            v.COUNTRY_NAME
+        FROM vw_GameCatalog v
+        JOIN GAME g ON v.GAME_ID = g.GAME_ID
+        ORDER BY v.GameName
+    """)
 
+    rows = cursor.fetchall()
+    conn.close()
+
+    games = []
+    for row in rows:
+        games.append({
+            "id": row.GAME_ID,
+            "name": row.GameName,
+            "description": row.Description,
+            "rules": row.Rules,
+            "players": row.Players,
+            "duration": row.PlayTimeMinutes,
+            "type": row.TypeName,
+            "country": row.COUNTRY_NAME
+        })
+
+    return jsonify(games), 200 
 
 
 if __name__ == "__main__":

@@ -14,9 +14,10 @@ async function loadGames() {
         games = data.games.map(game => ({
             id: game.id,
             name: game.name,
+            image: game.image,
             description: game.description,
             category: game.category || "Board Game",
-            players: `${game.minPlayers} - ${game.maxPlayers}`,
+            players: formatPlayers(game),
             time: `${game.playTime} min`
         }));
 
@@ -63,7 +64,9 @@ return matchesSearch;
 
             </button>
 
-            <div class="h-40 bg-purple-100 rounded-lg mb-4 border-2 border-purple-700"></div>
+            <div class="h-40 bg-purple-100 rounded-lg mb-4 border-2 border-purple-700 flex items-center justify-center overflow-hidden">
+            ${gameImageHtml(game, "h-full w-full object-contain")}
+            </div>
 
             <p class="text-sm text-purple-600">${game.category}</p>
 
@@ -167,8 +170,9 @@ search.addEventListener("input", () => {
                 id: game.id,
                 name: game.name,
                 category: game.category || "Board Game",
-                players: `${game.minPlayers} - ${game.maxPlayers}`,
-                time: `${game.playTime} min`
+                players: formatPlayers(game),
+                time: `${game.playTime} min`,
+                image: game.image
             }));
 
             showGames();

@@ -85,14 +85,16 @@ async function loadFavoritesPage() {
                     style="color: #FF0000;"></i>
                 </button>
 
-                <div class="h-40 bg-purple-100 rounded-lg mb-4 border-2 border-purple-700"></div>
+                <div class="h-40 bg-purple-100 rounded-lg mb-4 border-2 border-purple-700 flex items-center justify-center overflow-hidden">
+                ${gameImageHtml(game, "h-full w-full object-contain")}
+                </div>
 
                 <p class="text-sm text-purple-600">${game.category || "Board Game"}</p>
 
                 <h2 class="text-xl font-bold mt-2 text-black uppercase">${game.name}</h2>
 
                 <p class="text-gray-500 mt-3">
-                    👥 ${game.minPlayers} - ${game.maxPlayers} players
+                    ${formatPlayers(game)} players
                 </p>
 
                 <p class="text-gray-500">

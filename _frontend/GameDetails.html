@@ -65,9 +65,10 @@
 
                 <div class="w-full h-80 md:h-[390px] rounded-xl bg-[#F3E8FF] flex items-center justify-center">
 
-                    <span class="text-3xl font-bold text-purple-400">
+                    <span id="gameImagePlaceholder" class="text-3xl font-bold text-purple-400">
                         BoredGame
                     </span>
+                    <img id="gameImage" class="hidden h-full w-full object-contain" alt="">
 
                 </div>
             </div>
@@ -139,7 +140,10 @@
 
     </main>
 
+
+
     <!-- Database-connected JavaScript -->
+    <script src="gameUtils.js"></script>
     <script src="gameDetails.js"></script>
 
 </body>

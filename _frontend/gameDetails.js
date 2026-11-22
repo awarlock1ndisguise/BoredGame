@@ -22,8 +22,16 @@ async function loadGameDetails() {
         document.getElementById("gameName").textContent = game.name;
         document.getElementById("gameCategory").textContent = game.category || "Board Game";
         document.getElementById("gameDescription").textContent = game.description || "No description available";
-        document.getElementById("gamePlayers").textContent = `${game.minPlayers} - ${game.maxPlayers}`;
+        document.getElementById("gamePlayers").textContent = formatPlayers(game);
         document.getElementById("gameTime").textContent = `${game.playTime} min`;
+        
+        if (game.image) {
+    const img = document.getElementById("gameImage");
+    img.src = gameImageUrl(game);
+    img.alt = game.name;
+    img.classList.remove("hidden");
+    document.getElementById("gameImagePlaceholder").classList.add("hidden");
+}
 
     } catch (error) {
         console.error("Error loading game details:", error);

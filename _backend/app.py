@@ -8,6 +8,18 @@ def allow_frontend(response):
     response.headers["Access-Control-Allow-Origin"] = "http://127.0.0.1:5500"
     return response
 
+def row_to_game(row):
+    # Column order must match the SELECT in get_games
+    return {
+        "id": row[0],
+        "name": row[1],
+        "description": row[2],
+        "players": row[3],
+        "playTime": row[4],
+        "category": row[5],
+        "image": row[6]
+    }
+
 @app.route("/")
 def home():
     return "Board Game backend is working!"
@@ -26,24 +38,15 @@ def get_games():
                 g.Description,
                 g.Players,
                 g.PlayTimeMinutes,
-                gt.TypeName
+                gt.TypeName,
+                g.ImageFile
             FROM GAME g
             LEFT JOIN GAME_TYPE gt
                 ON g.GameTypeID = gt.GameTypeID
             ORDER BY g.GameName
         """)
 
-        games = []
-
-        for row in cursor.fetchall():
-            games.append({
-                "id": row[0],
-                "name": row[1],
-                "description": row[2],
-                "players": row[3],
-                "playTime": row[4],
-                "category": row[5]
-            })
+        games = [row_to_game(row) for row in cursor.fetchall()]
 
         return jsonify({"games": games})
 
@@ -73,6 +76,8 @@ def search_games():
 
         games = []
 
+        # sp_SearchGames: GAME_ID, GameName, Description, Players,
+        #                 PlayTimeMinutes, TypeName, COUNTRY_NAME, ImageFile
         for row in cursor.fetchall():
             games.append({
                 "id": row[0],
@@ -80,7 +85,8 @@ def search_games():
                 "description": row[2],
                 "players": row[3],
                 "playTime": row[4],
-                "category": row[5]
+                "category": row[5],
+                "image": row[7]
             })
 
         return jsonify({"games": games})
@@ -91,7 +97,6 @@ def search_games():
     finally:
         if conn is not None:
             conn.close()
-
             
 @app.route("/api/status")
 def status():

@@ -272,6 +272,55 @@ def add_game():
         conn.close()
 
 
+## the comment. review
+
+@app.route('/api/games/<int:game_id>/comments', methods=['GET'])
+def get_comments(game_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT REVIEW_ID, RATING
+        FROM REVIEW
+        WHERE GAME_ID = ?
+        ORDER BY REVIEW_ID DESC
+    """, (game_id,))
+
+    rows = cursor.fetchall()
+    conn.close()
+
+    return jsonify([
+        {
+            "id": row.REVIEW_ID,
+            "text": row.RATING
+        }
+        for row in rows
+    ])
+## Insert it in teh table 
+
+@app.route('/api/games/<int:game_id>/comments', methods=['POST'])
+def add_comment(game_id):
+    data = request.get_json()
+    text = (data.get("text") or "").strip()
+    user_id = data.get("user_id", 1)  
+
+    if not text:
+        return jsonify({"error": "Comment cannot be empty"}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO REVIEW (USER_ID, GAME_ID, RATING)
+        VALUES (?, ?, ?)
+    """, (user_id, game_id, text))
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({"message": "Comment added"}), 201
+
+
 
 @app.route("/api/favorites", methods=["POST"])
 def add_favorite():

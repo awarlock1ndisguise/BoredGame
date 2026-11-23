@@ -24,14 +24,37 @@ async function loadGameDetails() {
         document.getElementById("gameDescription").textContent = game.description || "No description available";
         document.getElementById("gamePlayers").textContent = formatPlayers(game);
         document.getElementById("gameTime").textContent = `${game.playTime} min`;
-        
+
         document.getElementById("gameCountry").textContent= game.country || "Unknown"
         document.getElementById("gameRules").textContent= game.rules || "No rules on this game"
-        document.getElementById("gameStore").textContent = `${game.store}`;
-        document.getElementById("storeLocation").textContent = `${game.location}`;
-        document.getElementById("storeWeb").textContent = `${game.website}`;
+        const stores = game.stores || [];
 
-        
+        document.getElementById("gameStore").textContent =
+            stores.length ? stores.map(s => s.store).join(", ") : "Not available";
+
+        document.getElementById("storeLocation").textContent =
+            stores.length ? [...new Set(stores.map(s => s.location).filter(Boolean))].join(", ") : "Not available";
+
+        const websites = stores
+            .filter(s => s.website)
+            .map(s => s.website);
+        const websiteBox = document.getElementById("storeWeb");
+        websiteBox.replaceChildren();
+        if (websites.length) {
+            websites.forEach((url, index) => {
+                const link = document.createElement("a");
+                link.href = url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = stores.find(s => s.website === url)?.store || "Visit website";
+                link.className = "block underline hover:text-purple-900";
+                websiteBox.appendChild(link);
+            });
+        } else {
+            websiteBox.textContent = "Not available";
+        }
+
+
         if (game.image) {
     const img = document.getElementById("gameImage");
     img.src = gameImageUrl(game);

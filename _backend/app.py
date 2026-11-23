@@ -11,7 +11,6 @@ def allow_frontend(response):
     return response
 
 def row_to_game(row):
-    # Column order must match the SELECT in get_games
     return {
         "id": row[0],
         "name": row[1],
@@ -19,9 +18,10 @@ def row_to_game(row):
         "players": row[3],
         "playTime": row[4],
         "category": row[5],
-        "image": row[6]
+        "image": row[6],
+        "rules": row[7],
+        "country": row[8]
     }
-
 @app.route("/")
 def home():
     return "Board Game backend is working!"
@@ -34,95 +34,60 @@ def get_games():
         conn = get_connection()
         cursor = conn.cursor()
         cursor.execute("""
-            SELECT
-                g.GAME_ID,
-                g.GameName,
-                g.Description,
-                g.Players,
-                g.PlayTimeMinutes,
-                gt.TypeName,
-                g.ImageFile
-            FROM GAME g
-            LEFT JOIN GAME_TYPE gt
-                ON g.GameTypeID = gt.GameTypeID
-            ORDER BY g.GameName
-        """)
+    SELECT
+        g.GAME_ID,
+        g.GameName,
+        g.Description,
+        g.Players,
+        g.PlayTimeMinutes,
+        gt.TypeName,
+        g.ImageFile,
+        g.Rules,
+        c.COUNTRY_NAME
+    FROM GAME g
+    LEFT JOIN GAME_TYPE gt
+        ON g.GameTypeID = gt.GameTypeID
+    LEFT JOIN COUNTRY c
+        ON g.COUNTRY_ID = c.COUNTRY_ID
+    ORDER BY g.GameName
+""")
 
 
         games = [row_to_game(row) for row in cursor.fetchall()]
 
-        return jsonify({"games": games})
-
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
-
-    finally:
-        if conn is not None:
-            conn.close()
-
-
-
-@app.route("/api/games")
-def get_games():
-    conn = None
-    try:
-        conn = get_connection()
-        cursor = conn.cursor()
-
-        cursor.execute("""
-            SELECT GAME_ID, GameName, Description, Rules, Players,
-                   PlayTimeMinutes, TypeName, COUNTRY_NAME, ImageFile
-            FROM vw_GameCatalog
-            ORDER BY GameName
-        """)
-        game_rows = cursor.fetchall()
-
-        # Fetch all store links in one query
         cursor.execute("""
             SELECT gs.GAME_ID, s.StoreName, s.Location, s.Website
             FROM GAME_STORE gs
             JOIN STORE s ON gs.StoreID = s.StoreID
-            ORDER BY s.StoreName
         """)
-        store_rows = cursor.fetchall()
 
-        # Group stores by GAME_ID
         stores_by_game = {}
-        for s_row in store_rows:
-            g_id = s_row[0]
-            stores_by_game.setdefault(g_id, []).append({
-                "store": s_row[1],
-                "location": s_row[2],
-                "website": s_row[3]
-            })
 
-        games = []
-        for row in game_rows:
-            g_id = row[0]
-            game_stores = stores_by_game.get(g_id, [])
-
-        # sp_SearchGames: GAME_ID, GameName, Description, Players,
-        #                 PlayTimeMinutes, TypeName, COUNTRY_NAME, ImageFile
         for row in cursor.fetchall():
-            games.append({
-                "id": row[0],
-                "name": row[1],
-                "description": row[2],
-                "players": row[3],
-                "playTime": row[4],
-                "category": row[5],
-                "image": row[7]
+            stores_by_game.setdefault(row[0], []).append({
+                "store": row[1],
+                "location": row[2],
+                "website": row[3]
             })
+
+
+        for game in games:
+            game["stores"] = stores_by_game.get(game["id"], [])
 
         return jsonify({"games": games})
 
+
+
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+            return jsonify({"error": str(e)}), 500
 
     finally:
-        if conn is not None:
-            conn.close()
-            
+            if conn is not None:
+                conn.close()
+
+
+
+
 @app.route("/api/status")
 def status():
     try:
@@ -191,7 +156,7 @@ def login():
             conn.close()
 
 
-# Filter the game section 
+# Filter the game section
 #this is with theo's current change file that only has the game tables
 @app.route('/api/games', methods=['GET'])
 
@@ -200,7 +165,7 @@ def get_all_games():
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT 
+        SELECT
             v.GAME_ID,
             v.GameName,
             v.Description,
@@ -230,7 +195,7 @@ def get_all_games():
             "country": row.COUNTRY_NAME
         })
 
-    return jsonify(games), 200 
+    return jsonify(games), 200
 @app.route("/api/favorites/<int:user_id>", methods=["GET"])
 
 
@@ -271,16 +236,16 @@ def get_favorites(user_id):
             conn.close()
 
 
-## ADD NEW GAME INTO SQL 
+## ADD NEW GAME INTO SQL
 
 @app.route('/api/games', methods=['POST'])
 def add_game():
     data = request.get_json()
 
     name = (data.get("name") or "").strip()
-    players = (data.get("players") or "").strip()       
-    duration = (data.get("duration") or "").strip()     
-    game_type = (data.get("type") or "").strip()        
+    players = (data.get("players") or "").strip()
+    duration = (data.get("duration") or "").strip()
+    game_type = (data.get("type") or "").strip()
     country = (data.get("country") or "Unknown").strip()
     description = (data.get("description") or "").strip()
     rules = (data.get("rules") or "").strip()
@@ -310,7 +275,7 @@ def add_game():
         else:
             country_id = country_row[0]
 
-        # 3. Insert the new game into GAME 
+        # 3. Insert the new game into GAME
         cursor.execute("""
             INSERT INTO GAME (GameName, Description, Rules, Players, PlayTimeMinutes, TYPE_ID, COUNTRY_ID)
             VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -486,4 +451,4 @@ def remove_favorite():
 if __name__ == "__main__":
     app.run(debug=True)
 
-    
+

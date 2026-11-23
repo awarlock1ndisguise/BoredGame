@@ -21,6 +21,7 @@ async function loadGames() {
             time: `${game.playTime} min`
         }));
 
+                await fetchFavorites();
         showGames();
 
     } catch (error) {

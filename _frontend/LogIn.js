@@ -89,6 +89,7 @@ function applyLoggedInState(username) {
     // Log out
     document.getElementById("logoutBtn").addEventListener("click", () => {
       localStorage.removeItem("boredgame_user");
+      localStorage.removeItem("boredgame_user_id");
       window.location.reload();
     });
   }
@@ -123,6 +124,7 @@ if (loginForm) {
 
       if (response.ok && data.success) {
         localStorage.setItem("boredgame_user", data.username);
+        localStorage.setItem("boredgame_user_id", data.user_id);
         applyLoggedInState(data.username);
       } else {
         alert(data.message || "Incorrect username or password.");

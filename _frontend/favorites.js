@@ -1,34 +1,75 @@
 
-let favorites = JSON.parse(localStorage.getItem("favoriteGames") || "[]").map(String);
+let favorites = [];
 
-function saveFavorites() {
-    localStorage.setItem("favoriteGames", JSON.stringify(favorites));
+async function fetchFavorites() {
+    const userId = Number(localStorage.getItem("boredgame_user_id"));
+
+    if (!userId) {
+        favorites = [];
+        return;
+    }
+
+    const response = await fetch(`http://127.0.0.1:5000/api/favorites/${userId}`);
+
+    if (!response.ok) {
+        throw new Error("Could not load favorites");
+    }
+
+    const data = await response.json();
+    favorites = data.favorites.map(game => String(game.id));
 }
 
 function isFavorite(gameId) {
     return favorites.includes(String(gameId));
 }
 
-function toggleFavorite(gameId) {
-    gameId = String(gameId);
+async function toggleFavorite(gameId) {
+    const userId = Number(localStorage.getItem("boredgame_user_id"));
 
-    if (isFavorite(gameId)) {
-        favorites = favorites.filter(id => id !== gameId);
-    } else {
-        favorites.push(gameId);
-    }
+    if (!userId) {
+    const oldMessage = document.getElementById("favoriteMessage");
+    if (oldMessage) oldMessage.remove();
 
-saveFavorites();
+    const message = document.createElement("div");
+    message.id = "favoriteMessage";
+    message.textContent = "Please log in to save favorites.";
 
+    message.className = "fixed top-64 left-1/2 -translate-x-1/2 bg-[#FFFF00] text-black px-6 py-3 rounded-lg shadow-lg z-50 text-sm font-bold";
+    document.body.appendChild(message);
 
-    if (document.getElementById("favoritesList")) {
-        loadFavoritesPage();
-    } else if (typeof showGames === "function") {
-        showGames();
-    }
+    setTimeout(() => message.remove(), 3000);
+    return;
 }
 
+    const alreadyFavorite = isFavorite(gameId);
 
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/favorites", {
+            method: alreadyFavorite ? "DELETE" : "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                user_id: userId,
+                game_id: Number(gameId)
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not update favorite");
+        }
+
+        await fetchFavorites();
+
+        if (document.getElementById("favoritesList")) {
+            await loadFavoritesPage();
+        } else if (typeof showGames === "function") {
+            showGames();
+        }
+
+    } catch (error) {
+        console.error("Favorites error:", error);
+        alert("Could not update favorites.");
+    }
+}
 
 async function loadFavoritesPage() {
     const favoriteList = document.getElementById("favoritesList");
@@ -36,6 +77,8 @@ async function loadFavoritesPage() {
     if (!favoriteList) return;
 
     try {
+        await fetchFavorites();
+
         const response = await fetch("http://127.0.0.1:5000/api/games");
 
         if (!response.ok) {
@@ -44,7 +87,9 @@ async function loadFavoritesPage() {
 
         const data = await response.json();
 
-        const searchText = document.getElementById("gameSearch").value.toLowerCase().trim();
+        const searchText = (document.getElementById("gameSearch")?.value || "")
+            .toLowerCase()
+            .trim();
 
         const savedGames = data.games.filter(game =>
             isFavorite(game.id) &&
@@ -86,7 +131,7 @@ async function loadFavoritesPage() {
                 </button>
 
                 <div class="h-40 bg-purple-100 rounded-lg mb-4 border-2 border-purple-700 flex items-center justify-center overflow-hidden">
-                ${gameImageHtml(game, "h-full w-full object-contain")}
+                    ${gameImageHtml(game, "h-full w-full object-contain")}
                 </div>
 
                 <p class="text-sm text-purple-600">${game.category || "Board Game"}</p>
@@ -113,8 +158,8 @@ async function loadFavoritesPage() {
                 window.location.href = `GameDetails.html?id=${game.id}`;
             });
 
-            card.querySelector(".favorite-btn").addEventListener("click", () => {
-                toggleFavorite(game.id);
+            card.querySelector(".favorite-btn").addEventListener("click", async () => {
+                await toggleFavorite(game.id);
             });
 
             favoriteList.appendChild(card);
@@ -130,8 +175,15 @@ async function loadFavoritesPage() {
 
 if (document.getElementById("favoritesList")) {
     loadFavoritesPage();
+} else {
+    fetchFavorites()
+        .then(() => {
+            if (typeof showGames === "function") {
+                showGames();
+            }
+        })
+        .catch(error => console.error("Error loading favorites:", error));
 }
-
 
 const favoritesSearch = document.getElementById("gameSearch");
 

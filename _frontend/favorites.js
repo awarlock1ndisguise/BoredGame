@@ -20,16 +20,13 @@ function toggleFavorite(gameId) {
 
 saveFavorites();
 
-if (document.getElementById("favoritesList")) {
-    loadFavoritesPage();
-} else if (typeof showGames === "function") {
-    showGames();
+
+    if (document.getElementById("favoritesList")) {
+        loadFavoritesPage();
+    } else if (typeof showGames === "function") {
+        showGames();
+    }
 }
-    
-
-
-}
-
 
 
 
@@ -47,8 +44,11 @@ async function loadFavoritesPage() {
 
         const data = await response.json();
 
+        const searchText = document.getElementById("gameSearch").value.toLowerCase().trim();
+
         const savedGames = data.games.filter(game =>
-            isFavorite(game.id)
+            isFavorite(game.id) &&
+            game.name.toLowerCase().includes(searchText)
         );
 
         favoriteList.innerHTML = "";
@@ -130,4 +130,13 @@ async function loadFavoritesPage() {
 
 if (document.getElementById("favoritesList")) {
     loadFavoritesPage();
+}
+
+
+const favoritesSearch = document.getElementById("gameSearch");
+
+if (favoritesSearch) {
+    favoritesSearch.addEventListener("input", () => {
+        loadFavoritesPage();
+    });
 }

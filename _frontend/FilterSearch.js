@@ -54,19 +54,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
             games = rawGames.map(game => {
                 const playerRange = parseRange(game.players, 1, 99);
-                const durationRange = parseRange(game.duration, 1, 999);
+                const durationRange = parseRange(game.playTime, 1, 999);
 
                 return {
                     id: game.id,
                     name: game.name,
+                    image: game.image,
                     description: game.description,
                     rules: game.rules,
                     country: game.country,
-                    type: game.type || "Board Game",
+                    type: game.category || "Board Game",
                     players: game.players || "1-4",
                     minPlayers: playerRange.min,
                     maxPlayers: playerRange.max,
-                    durationDisplay: game.duration ? `${game.duration} min` : "N/A",
+                    durationDisplay: game.playTime != null ? `${game.playTime} min` : "N/A",
                     minDuration: durationRange.min,
                     maxDuration: durationRange.max
                 };
@@ -151,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${gameImageHtml(game, "h-full w-full object-contain")}
             </div>
 
-            <p class="text-sm text-purple-600">${game.category}</p>
+            <p class="text-sm text-purple-600">${game.type}</p>
 
             <h2 class="text-xl font-bold mt-2 text-black uppercase">${game.name}</h2>
 
@@ -160,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </p>
 
             <p class="text-gray-500">
-                🕒 ${game.time}
+                🕒 ${game.durationDisplay}
             </p>
 
             <button class="view-game-btn group relative inline-flex text-purple-800

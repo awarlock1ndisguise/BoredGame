@@ -6,6 +6,8 @@ app = Flask(__name__)
 @app.after_request
 def allow_frontend(response):
     response.headers["Access-Control-Allow-Origin"] = "http://127.0.0.1:5500"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
     return response
 
 def row_to_game(row):
@@ -45,6 +47,7 @@ def get_games():
                 ON g.GameTypeID = gt.GameTypeID
             ORDER BY g.GameName
         """)
+
 
         games = [row_to_game(row) for row in cursor.fetchall()]
 
@@ -117,42 +120,61 @@ def status():
         }), 500
 
 #Sign in checks with sql row
-@app.route("/api/loginDropdown/", methods=['POST'])
+@app.route("/api/login", methods=["POST"])
+
+
 def login():
-    data = request.get_json()
-    username = data.get('username','')
-    password = data.get('password', '')
+    data = request.get_json(silent=True) or {}
+
+    username = data.get("username", "")
+    password = data.get("password", "")
 
     if not username or not password:
-        return jsonify({"success": False, "message":"Please enter correct usename and password"}), 400
-
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    cursor.execute(
-        "SELECT USERNAME FROM USERS WHERE LOWER(USERNAME) = LOWER(?) AND LOWER(PASSWORD_HASH)= LOWER(?)",
-        (username, password)
-    )
-
-    user_row = cursor.fetchone()
-    conn.close()
-
-    if user_row:
         return jsonify({
-            "success": True,
-            "username": user_row[0]
-        }), 200
-    else:
+            "success": False,
+            "message": "Please enter username and password"
+        }), 400
+
+    conn = None
+
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT USERNAME
+            FROM USERS
+            WHERE LOWER(USERNAME) = LOWER(%s)
+              AND LOWER(PASSWORD_HASH) = LOWER(%s)
+        """, (username, password))
+
+        user_row = cursor.fetchone()
+
+        if user_row:
+            return jsonify({
+                "success": True,
+                "username": user_row[0]
+            }), 200
+
         return jsonify({
-            "success" : False,
+            "success": False,
             "message": "INVALID USERNAME OR PASSWORD"
         }), 401
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    finally:
+        if conn is not None:
+            conn.close()
+
 
 # Filter the game section 
 #this is with theo's current change file that only has the game tables
 @app.route('/api/games', methods=['GET'])
+
 def get_all_games():
-    conn = get_db_connection() 
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -188,33 +210,44 @@ def get_all_games():
 
     return jsonify(games), 200 
 @app.route("/api/favorites/<int:user_id>", methods=["GET"])
+
+
 def get_favorites(user_id):
+    conn = None
+
     try:
         conn = get_connection()
         cursor = conn.cursor()
 
         cursor.execute("""
-            SELECT g.GameID, g.GameName, g.Description
+            SELECT
+                g.GAME_ID,
+                g.GameName,
+                g.Description
             FROM FAVORITES f
-            JOIN GAME g ON f.GAME_ID = g.GameID
-            WHERE f.USER_ID = ?
+            JOIN GAME g
+                ON f.GAME_ID = g.GAME_ID
+            WHERE f.USER_ID = %s
         """, (user_id,))
 
         games = []
 
         for row in cursor.fetchall():
             games.append({
-                "id": row.GameID,
-                "name": row.GameName,
-                "description": row.Description
+                "id": row[0],
+                "name": row[1],
+                "description": row[2]
             })
 
-        conn.close()
         return jsonify({"favorites": games})
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-    
+
+    finally:
+        if conn is not None:
+            conn.close()
+
 
 ## ADD NEW GAME INTO SQL 
 
@@ -233,7 +266,7 @@ def add_game():
     if not all([name, players, duration, game_type, description, rules]):
         return jsonify({"error": "All fields are required"}), 400
 
-    conn = get_db_connection()
+    conn = get_connection()
     cursor = conn.cursor()
 
     try:
@@ -272,53 +305,78 @@ def add_game():
         conn.close()
 
 
-## the comment. review
+# Comments
 
-@app.route('/api/games/<int:game_id>/comments', methods=['GET'])
+@app.route("/api/games/<int:game_id>/comments", methods=["GET"])
 def get_comments(game_id):
-    conn = get_db_connection()
-    cursor = conn.cursor()
+    conn = None
 
-    cursor.execute("""
-        SELECT REVIEW_ID, RATING
-        FROM REVIEW
-        WHERE GAME_ID = ?
-        ORDER BY REVIEW_ID DESC
-    """, (game_id,))
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
 
-    rows = cursor.fetchall()
-    conn.close()
+        cursor.execute("""
+            SELECT REVIEW_ID, COMMENT_TEXT
+            FROM REVIEW
+            WHERE GAME_ID = %s
+            ORDER BY REVIEW_ID DESC
+        """, (game_id,))
 
-    return jsonify([
-        {
-            "id": row.REVIEW_ID,
-            "text": row.RATING
-        }
-        for row in rows
-    ])
-## Insert it in teh table 
+        rows = cursor.fetchall()
 
-@app.route('/api/games/<int:game_id>/comments', methods=['POST'])
+        comments = [
+            {
+                "id": row[0],
+                "text": row[1]
+            }
+            for row in rows
+        ]
+
+        return jsonify(comments), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+@app.route("/api/games/<int:game_id>/comments", methods=["POST"])
 def add_comment(game_id):
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
+
     text = (data.get("text") or "").strip()
-    user_id = data.get("user_id", 1)  
+    user_id = data.get("user_id", 2)
 
     if not text:
         return jsonify({"error": "Comment cannot be empty"}), 400
 
-    conn = get_db_connection()
-    cursor = conn.cursor()
+    conn = None
 
-    cursor.execute("""
-        INSERT INTO REVIEW (USER_ID, GAME_ID, RATING)
-        VALUES (?, ?, ?)
-    """, (user_id, game_id, text))
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
 
-    conn.commit()
-    conn.close()
+        cursor.execute("""
+            INSERT INTO REVIEW (USER_ID, GAME_ID, COMMENT_TEXT)
+            VALUES (%s, %s, %s)
+        """, (user_id, game_id, text))
 
-    return jsonify({"message": "Comment added"}), 201
+        conn.commit()
+
+        return jsonify({"message": "Comment added"}), 201
+
+    except Exception as e:
+        if conn is not None:
+            conn.rollback()
+        return jsonify({"error": str(e)}), 500
+
+    finally:
+        if conn is not None:
+            conn.close()
+
+
 
 
 
@@ -340,7 +398,7 @@ def add_favorite():
 
         cursor.execute("""
             SELECT 1 FROM FAVORITES
-            WHERE USER_ID = ? AND GAME_ID = ?
+            WHERE USER_ID = %s AND GAME_ID = %s
         """, (user_id, game_id))
 
         if cursor.fetchone():
@@ -348,7 +406,7 @@ def add_favorite():
 
         cursor.execute("""
             INSERT INTO FAVORITES (USER_ID, GAME_ID)
-            VALUES (?, ?)
+            VALUES (%s, %s)
         """, (user_id, game_id))
 
         conn.commit()
@@ -383,7 +441,7 @@ def remove_favorite():
 
         cursor.execute("""
             DELETE FROM FAVORITES
-            WHERE USER_ID = ? AND GAME_ID = ?
+            WHERE USER_ID = %s AND GAME_ID = %s
         """, (user_id, game_id))
 
         if cursor.rowcount == 0:

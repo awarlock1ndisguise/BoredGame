@@ -5,7 +5,7 @@ function formatPlayers(game) {
 
 // Some photo file names contain spaces, so encode the path before using it
 function gameImageUrl(game) {
-    return game.image ? encodeURI(game.image) : "";
+    return game.image ? encodeURI("IMAGES/GAMES/" + game.image) : "";
 }
 
 function gameImageHtml(game, extraClasses = "") {

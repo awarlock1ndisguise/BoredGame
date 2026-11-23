@@ -62,22 +62,44 @@ def get_games():
 
 
 
-@app.route("/api/games/search")
-def search_games():
-    name = request.args.get("name", "").strip()
-
+@app.route("/api/games")
+def get_games():
     conn = None
-
     try:
         conn = get_connection()
         cursor = conn.cursor()
 
-        cursor.execute(
-            "EXEC sp_SearchGames @SearchText=%s",
-            (name,)
-        )
+        cursor.execute("""
+            SELECT GAME_ID, GameName, Description, Rules, Players,
+                   PlayTimeMinutes, TypeName, COUNTRY_NAME, ImageFile
+            FROM vw_GameCatalog
+            ORDER BY GameName
+        """)
+        game_rows = cursor.fetchall()
+
+        # Fetch all store links in one query
+        cursor.execute("""
+            SELECT gs.GAME_ID, s.StoreName, s.Location, s.Website
+            FROM GAME_STORE gs
+            JOIN STORE s ON gs.StoreID = s.StoreID
+            ORDER BY s.StoreName
+        """)
+        store_rows = cursor.fetchall()
+
+        # Group stores by GAME_ID
+        stores_by_game = {}
+        for s_row in store_rows:
+            g_id = s_row[0]
+            stores_by_game.setdefault(g_id, []).append({
+                "store": s_row[1],
+                "location": s_row[2],
+                "website": s_row[3]
+            })
 
         games = []
+        for row in game_rows:
+            g_id = row[0]
+            game_stores = stores_by_game.get(g_id, [])
 
         # sp_SearchGames: GAME_ID, GameName, Description, Players,
         #                 PlayTimeMinutes, TypeName, COUNTRY_NAME, ImageFile

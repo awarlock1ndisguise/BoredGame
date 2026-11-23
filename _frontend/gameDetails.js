@@ -25,6 +25,13 @@ async function loadGameDetails() {
         document.getElementById("gamePlayers").textContent = formatPlayers(game);
         document.getElementById("gameTime").textContent = `${game.playTime} min`;
         
+        document.getElementById("gameCountry").textContent= game.country || "Unknown"
+        document.getElementById("gameRules").textContent= game.rules || "No rules on this game"
+        document.getElementById("gameStore").textContent = `${game.store}`;
+        document.getElementById("storeLocation").textContent = `${game.location}`;
+        document.getElementById("storeWeb").textContent = `${game.website}`;
+
+        
         if (game.image) {
     const img = document.getElementById("gameImage");
     img.src = gameImageUrl(game);

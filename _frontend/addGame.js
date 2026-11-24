@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const submitBtn = document.getElementById("submit_game");
+    const submitBtn = document.getElementById("add_game_btn");
 
     if (!submitBtn) return;
 

@@ -192,58 +192,106 @@ def get_favorites(user_id):
 
 ## ADD NEW GAME INTO SQL
 
-@app.route('/api/games', methods=['POST'])
-def add_game():
-    data = request.get_json()
+## ADD NEW GAME INTO SQL
 
-    name = (data.get("name") or "").strip()
-    players = (data.get("players") or "").strip()
-    duration = (data.get("duration") or "").strip()
-    game_type = (data.get("type") or "").strip()
-    country = (data.get("country") or "Unknown").strip()
-    description = (data.get("description") or "").strip()
-    rules = (data.get("rules") or "").strip()
+@app.route("/api/games", methods=["POST"])
+def add_game():
+    data = request.get_json(silent=True) or {}
+
+    name = str(data.get("name") or "").strip()
+    players = str(data.get("players") or "").strip()
+    duration = str(data.get("duration") or "").strip()
+    game_type = str(data.get("type") or "").strip()
+    country = str(data.get("country") or "Unknown").strip()
+    description = str(data.get("description") or "").strip()
+    rules = str(data.get("rules") or "").strip()
 
     if not all([name, players, duration, game_type, description, rules]):
         return jsonify({"error": "All fields are required"}), 400
 
-    conn = get_connection()
-    cursor = conn.cursor()
+    # Convert player range into two numbers
+    try:
+        parts = players.split("-")
+        min_players = int(parts[0])
+        max_players = int(parts[-1])
+
+        if min_players < 1 or max_players < min_players:
+            raise ValueError()
+    except ValueError:
+        return jsonify({"error": "Invalid player range"}), 400
+
+    # Convert duration selection into minutes
+    duration_map = {
+        "0-30": 30,
+        "31-60": 60,
+        "61+": 61
+    }
+
+    play_time = duration_map.get(duration)
+
+    if play_time is None:
+        return jsonify({"error": "Invalid duration"}), 400
+
+    conn = None
 
     try:
-        # 1. Look up TYPE_ID from Game Type table
-        cursor.execute("SELECT TYPE_ID FROM GAME_TYPE WHERE TypeName = ?", (game_type,))
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        # Find the game type
+        cursor.execute(
+            "SELECT GameTypeID FROM GAME_TYPE WHERE TypeName = %s",
+            (game_type,)
+        )
         type_row = cursor.fetchone()
+
         if not type_row:
-            cursor.execute("INSERT INTO GAME_TYPE (TypeName) OUTPUT INSERTED.TYPE_ID VALUES (?)", (game_type,))
-            type_id = cursor.fetchone()[0]
-        else:
-            type_id = type_row[0]
+            return jsonify({"error": "Game type not found"}), 400
 
-        # 2. Look up COUNTRY_ID from Country table
-        cursor.execute("SELECT COUNTRY_ID FROM COUNTRY WHERE COUNTRY_NAME = ?", (country,))
+        type_id = type_row[0]
+
+        # Find or add the country
+        cursor.execute(
+            "SELECT COUNTRY_ID FROM COUNTRY WHERE COUNTRY_NAME = %s",
+            (country,)
+        )
         country_row = cursor.fetchone()
-        if not country_row:
-            cursor.execute("INSERT INTO COUNTRY (COUNTRY_NAME) OUTPUT INSERTED.COUNTRY_ID VALUES (?)", (country,))
-            country_id = cursor.fetchone()[0]
-        else:
-            country_id = country_row[0]
 
-        # 3. Insert the new game into GAME
+        if country_row:
+            country_id = country_row[0]
+        else:
+            cursor.execute(
+                "INSERT INTO COUNTRY (COUNTRY_NAME) OUTPUT INSERTED.COUNTRY_ID VALUES (%s)",
+                (country,)
+            )
+            country_id = cursor.fetchone()[0]
+
+        # Save the game
         cursor.execute("""
-            INSERT INTO GAME (GameName, Description, Rules, Players, PlayTimeMinutes, TYPE_ID, COUNTRY_ID)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (name, description, rules, players, duration, type_id, country_id))
+            INSERT INTO GAME (
+                GameName, Description, Rules,
+                MinPlayers, MaxPlayers, Players,
+                PlayTimeMinutes, GameTypeID, COUNTRY_ID
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """, (
+            name, description, rules,
+            min_players, max_players, players,
+            play_time, type_id, country_id
+        ))
 
         conn.commit()
+
         return jsonify({"message": "Game added successfully"}), 201
 
     except Exception as e:
-        conn.rollback()
+        if conn is not None:
+            conn.rollback()
         return jsonify({"error": str(e)}), 500
 
     finally:
-        conn.close()
+        if conn is not None:
+            conn.close()
 
 
 # Comments

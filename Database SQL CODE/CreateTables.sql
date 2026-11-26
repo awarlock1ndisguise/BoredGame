@@ -28,19 +28,17 @@ CREATE TABLE GAME (
     GameName         VARCHAR(100)      NOT NULL,
     Description      VARCHAR(1000)     NULL,
     Rules            VARCHAR(2000)     NULL,
-    MinPlayers       INT               NOT NULL,
-    MaxPlayers       INT               NOT NULL,
+    Players          VARCHAR(20) NOT NULL,
     PlayTimeMinutes  INT               NULL,
     GameTypeID       INT               NOT NULL,
     COUNTRY_ID        INT               NOT NULL,
+    ImageFile        VARCHAR(255) NULL,
     CONSTRAINT PK_GAME PRIMARY KEY (GAME_ID),
     CONSTRAINT UQ_GAME_GameName UNIQUE (GameName),
     CONSTRAINT FK_GAME_GAME_TYPE FOREIGN KEY (GameTypeID)
         REFERENCES GAME_TYPE (GameTypeID),
     CONSTRAINT FK_GAME_COUNTRY FOREIGN KEY (COUNTRY_ID)
         REFERENCES COUNTRY (COUNTRY_ID),
-    CONSTRAINT CK_GAME_MinPlayers CHECK (MinPlayers >= 1),
-    CONSTRAINT CK_GAME_MaxPlayers CHECK (MaxPlayers >= MinPlayers),
     CONSTRAINT CK_GAME_PlayTime   CHECK (PlayTimeMinutes IS NULL OR PlayTimeMinutes > 0)
 );
 GO

@@ -47,6 +47,7 @@ CREATE TABLE GAME (
     PlayTimeMinutes INT,
     GameTypeID INT NOT NULL,
     COUNTRY_ID INT NOT NULL,
+    ImageFile VARCHAR(255) NULL,
 
     CONSTRAINT FK_GAME_GAME_TYPE
         FOREIGN KEY (GameTypeID)
@@ -666,7 +667,7 @@ BEGIN
           OR @Players BETWEEN
               TRY_CONVERT(INT, LEFT(Players, CHARINDEX('-', Players + '-') - 1))
               AND COALESCE(
-                  TRY_CONVERT(INT, SUBSTRING(Players, CHARINDEX('-', Players + '-') + 1, 20)),
+                  TRY_CONVERT(INT, NULLIF(SUBSTRING(Players, CHARINDEX('-', Players + '-') + 1, 20), '')),
                   TRY_CONVERT(INT, Players)
               )
       )

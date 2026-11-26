@@ -3,12 +3,18 @@ from db import get_connection
 
 app = Flask(__name__)
 
+
+# Allow frontend access
+
 @app.after_request
 def allow_frontend(response):
     response.headers["Access-Control-Allow-Origin"] = "http://127.0.0.1:5500"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
     return response
+
+
+# Convert game data to a dictionary
 
 def row_to_game(row):
     return {
@@ -23,6 +29,9 @@ def row_to_game(row):
         "country": row[8]
     }
 @app.route("/")
+
+# Check if backend is running
+
 def home():
     return "Board Game backend is working!"
 
@@ -81,7 +90,55 @@ def get_games():
             if conn is not None:
                 conn.close()
 
+
+# Search for games
+
+@app.route("/api/games/search")
+
+def search_games():
+    name = request.args.get("name", "").strip()
+    conn = None
+
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT
+                g.GAME_ID,
+                g.GameName,
+                g.Description,
+                g.Players,
+                g.PlayTimeMinutes,
+                gt.TypeName,
+                g.ImageFile,
+                g.Rules,
+                c.COUNTRY_NAME
+            FROM GAME g
+            LEFT JOIN GAME_TYPE gt
+                ON g.GameTypeID = gt.GameTypeID
+            LEFT JOIN COUNTRY c
+                ON g.COUNTRY_ID = c.COUNTRY_ID
+            WHERE g.GameName LIKE %s
+            ORDER BY g.GameName
+        """, (f"%{name}%",))
+
+        games = [row_to_game(row) for row in cursor.fetchall()]
+
+        return jsonify({"games": games})
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+# Check database connection
+
 @app.route("/api/status")
+
 def status():
     try:
         conn = get_connection()
@@ -99,10 +156,9 @@ def status():
             "error": str(e)
         }), 500
 
-#Sign in checks with sql row
+
+# Sign in checks with sql row
 @app.route("/api/login", methods=["POST"])
-
-
 def login():
     data = request.get_json(silent=True) or {}
 
@@ -150,8 +206,9 @@ def login():
             conn.close()
 
 
-@app.route("/api/favorites/<int:user_id>", methods=["GET"])
+# Get favorite games
 
+@app.route("/api/favorites/<int:user_id>", methods=["GET"])
 
 def get_favorites(user_id):
     conn = None
@@ -190,11 +247,10 @@ def get_favorites(user_id):
             conn.close()
 
 
-## ADD NEW GAME INTO SQL
-
-## ADD NEW GAME INTO SQL
+# Add a new game
 
 @app.route("/api/games", methods=["POST"])
+
 def add_game():
     data = request.get_json(silent=True) or {}
 
@@ -209,9 +265,12 @@ def add_game():
     if not all([name, players, duration, game_type, description, rules]):
         return jsonify({"error": "All fields are required"}), 400
 
+
     # Convert player range into two numbers
     try:
         parts = players.split("-")
+        if len(parts) not in (1, 2):
+            raise ValueError()
         min_players = int(parts[0])
         max_players = int(parts[-1])
 
@@ -220,7 +279,7 @@ def add_game():
     except ValueError:
         return jsonify({"error": "Invalid player range"}), 400
 
-    # Convert duration selection into minutes
+    # Convert duration option into minutes
     duration_map = {
         "0-30": 30,
         "31-60": 60,
@@ -238,7 +297,7 @@ def add_game():
         conn = get_connection()
         cursor = conn.cursor()
 
-        # Find the game type
+    # Find the game type
         cursor.execute(
             "SELECT GameTypeID FROM GAME_TYPE WHERE TypeName = %s",
             (game_type,)
@@ -250,7 +309,7 @@ def add_game():
 
         type_id = type_row[0]
 
-        # Find or add the country
+    # Find or add the country
         cursor.execute(
             "SELECT COUNTRY_ID FROM COUNTRY WHERE COUNTRY_NAME = %s",
             (country,)
@@ -266,18 +325,18 @@ def add_game():
             )
             country_id = cursor.fetchone()[0]
 
-        # Save the game
+            # Save the game
         cursor.execute("""
             INSERT INTO GAME (
                 GameName, Description, Rules,
-                MinPlayers, MaxPlayers, Players,
+                Players,
                 PlayTimeMinutes, GameTypeID, COUNTRY_ID
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
         """, (
             name, description, rules,
-            min_players, max_players, players,
-            play_time, type_id, country_id
+            players,
+                        play_time, type_id, country_id
         ))
 
         conn.commit()
@@ -294,9 +353,11 @@ def add_game():
             conn.close()
 
 
+
 # Comments
 
 @app.route("/api/games/<int:game_id>/comments", methods=["GET"])
+
 def get_comments(game_id):
     conn = None
 
@@ -330,6 +391,8 @@ def get_comments(game_id):
         if conn is not None:
             conn.close()
 
+
+# Add a comment
 
 @app.route("/api/games/<int:game_id>/comments", methods=["POST"])
 def add_comment(game_id):
@@ -366,8 +429,7 @@ def add_comment(game_id):
             conn.close()
 
 
-
-
+# Add a game to favorites
 
 @app.route("/api/favorites", methods=["POST"])
 def add_favorite():
@@ -410,7 +472,7 @@ def add_favorite():
             conn.close()
 
 
-
+# Remove a game from favorites
 
 @app.route("/api/favorites", methods=["DELETE"])
 def remove_favorite():
@@ -448,7 +510,7 @@ def remove_favorite():
             conn.close()
 
 
-
+# Start the Flask server
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -43,7 +43,22 @@ const results = games.filter(game => {
 return matchesSearch;
 });
 
- 
+    const oldMessage = document.getElementById("searchMessage");
+    if (oldMessage) oldMessage.remove();
+
+    if (results.length === 0 && search.value.trim() !== "") {
+        const message = document.createElement("div");
+        message.id = "searchMessage";
+        message.textContent = "No games found matching your search.";
+
+        message.className = "fixed top-64 left-1/2 -translate-x-1/2 bg-[#FFFF00] text-black px-6 py-3 rounded-lg shadow-lg z-50 text-sm font-bold";
+
+        document.body.appendChild(message);
+
+        setTimeout(() => message.remove(), 10000);
+        return;
+    }
+
     results.forEach(game => {
     const isSaved = isFavorite(game.id);
 

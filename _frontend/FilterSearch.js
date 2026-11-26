@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     let games = [];
 
-    // 1. Sync favorites with localStorage (matches your Library page)
+    // Sync favorites with localStorage (matches your Library page)
     let favorites = JSON.parse(localStorage.getItem("favoriteGames") || "[]").map(String);
 
     function saveFavorites() {
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return { min, max };
     }
 
-    //  Fetch games 
+    // Fetch games 
     async function loadGames() {
         try {
             const response = await fetch("http://127.0.0.1:5000/api/games");

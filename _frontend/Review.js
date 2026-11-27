@@ -9,11 +9,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!gameId) return;
 
+    // Prevent unsafe HTML in comments
+
     function escapeHTML(str) {
         const div = document.createElement("div");
         div.textContent = str;
         return div.innerHTML;
     }
+
+
+    // Load comments from the database
 
     async function loadComments() {
         try {
@@ -32,6 +37,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
                 return;
             }
+
+
+            // Display game comments
 
             comments.forEach(comment => {
                 const item = document.createElement("div");
@@ -53,6 +61,9 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         }
     }
+
+
+    // Post a new comment
 
     commentForm.addEventListener("submit", async (e) => {
         e.preventDefault();

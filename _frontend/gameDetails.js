@@ -1,6 +1,10 @@
 
+// Get game ID from the URL
+
 const params = new URLSearchParams(window.location.search);
 const gameId = Number(params.get("id"));
+
+// Load game details from the database
 
 async function loadGameDetails() {
     try {
@@ -27,6 +31,10 @@ async function loadGameDetails() {
 
         document.getElementById("gameCountry").textContent= game.country || "Unknown"
         document.getElementById("gameRules").textContent= game.rules || "No rules on this game"
+
+
+        // Display store information
+
         const stores = game.stores || [];
 
         document.getElementById("gameStore").textContent =
@@ -35,13 +43,16 @@ async function loadGameDetails() {
         document.getElementById("storeLocation").textContent =
             stores.length ? [...new Set(stores.map(s => s.location).filter(Boolean))].join(", ") : "Not available";
 
+
+        // Display store website links
+
         const websites = stores
             .filter(s => s.website)
             .map(s => s.website);
         const websiteBox = document.getElementById("storeWeb");
         websiteBox.replaceChildren();
         if (websites.length) {
-            websites.forEach((url, index) => {
+            websites.forEach((url) => {
                 const link = document.createElement("a");
                 link.href = url;
                 link.target = "_blank";
@@ -54,6 +65,8 @@ async function loadGameDetails() {
             websiteBox.textContent = "Not available";
         }
 
+
+    // Display game image
 
         if (game.image) {
     const img = document.getElementById("gameImage");

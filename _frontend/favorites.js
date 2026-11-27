@@ -1,6 +1,8 @@
 
 let favorites = [];
 
+// Load favorites from the database
+
 async function fetchFavorites() {
     const userId = Number(localStorage.getItem("boredgame_user_id"));
 
@@ -19,9 +21,14 @@ async function fetchFavorites() {
     favorites = data.favorites.map(game => String(game.id));
 }
 
+// Check if a game is saved
+
 function isFavorite(gameId) {
     return favorites.includes(String(gameId));
 }
+
+
+// Add or remove favorites
 
 async function toggleFavorite(gameId) {
     const userId = Number(localStorage.getItem("boredgame_user_id"));
@@ -71,6 +78,8 @@ async function toggleFavorite(gameId) {
     }
 }
 
+// Load the favorites page
+
 async function loadFavoritesPage() {
     const favoriteList = document.getElementById("favoritesList");
 
@@ -98,6 +107,9 @@ async function loadFavoritesPage() {
 
         favoriteList.innerHTML = "";
 
+
+        // Display empty favorites message
+
         if (savedGames.length === 0) {
             favoriteList.innerHTML = `
                 <div class="col-span-full text-center py-20">
@@ -112,6 +124,8 @@ async function loadFavoritesPage() {
             `;
             return;
         }
+
+        // Display favorite game cards
 
         savedGames.forEach(game => {
             const card = document.createElement("div");
@@ -184,6 +198,8 @@ if (document.getElementById("favoritesList")) {
         })
         .catch(error => console.error("Error loading favorites:", error));
 }
+
+// Search favorite games
 
 const favoritesSearch = document.getElementById("gameSearch");
 

@@ -1,12 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     let games = [];
 
-    // Sync favorites with localStorage (matches your Library page)
-    let favorites = JSON.parse(localStorage.getItem("favoriteGames") || "[]").map(String);
-
-    function saveFavorites() {
-        localStorage.setItem("favoriteGames", JSON.stringify(favorites));
-    }
 
     const gameList = document.getElementById("gameList");
     const filterBtn = document.getElementById("submit_game");
@@ -18,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Helper: Parse ranges like "2-8", "30-60", "2", or "7+" into { min, max }
+
     function parseRange(value, defaultMin = 1, defaultMax = 999) {
         if (value === null || value === undefined || value === "") {
             return { min: defaultMin, max: defaultMax };
@@ -39,7 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return { min, max };
     }
 
-    // Fetch games 
+    // Fetch games
+
     async function loadGames() {
         try {
             const response = await fetch("http://127.0.0.1:5000/api/games");
@@ -49,7 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const data = await response.json();
+
             // Handles both { "games": [...] } and a direct [...] array response
+
             const rawGames = Array.isArray(data) ? data : data.games;
 
             games = rawGames.map(game => {
@@ -86,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Helper: Check if game.players overlaps with selected radio ("1-3", "4-6", "7+")
+
     function matchesPlayers(game, selectedPlayers) {
         if (!selectedPlayers) return true;
         if (selectedPlayers === "1-3") return game.minPlayers <= 3 && game.maxPlayers >= 1;
@@ -95,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Helper: Check if game.duration overlaps with selected radio ("0-30", "31-60", "61+")
+
     function matchesDuration(game, selectedDuration) {
         if (!selectedDuration) return true;
         if (selectedDuration === "0-30") return game.minDuration <= 30;
@@ -104,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 3. Filter games and render cards
+
     function filterGames() {
         gameList.innerHTML = "";
 
@@ -128,25 +129,24 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // Guide users to the All Games page
+
+        gameList.innerHTML = `
+            <div class="col-span-full flex justify-center mb-2">
+                <p class="bg-[#FFFF00] text-black font-sans font-bold rounded-xl px-6 py-4 shadow-lg">
+                    Please log in and visit <a href="GameLib.html" class="underline">All Games</a> to save favorites.
+                </p>
+            </div>
+        `;
+
+
+
         results.forEach(game => {
-            const isSaved = favorites.includes(String(game.id));
             const card = document.createElement("div");
 
             card.className = "bg-[#dcd0ff] rounded shadow-[6px_6px_1px_#9D00FF] p-5 relative border border-4 border-black";
 
             card.innerHTML = `
-            <button
-                type="button"
-                class="favorite-btn absolute top-0 right-5 w-12 h-16 bg-[#FFFF00] hover:bg-[#7C3AED] text-white flex items-start justify-center pt-4 shadow-md transition-colors duration-200"
-                style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);"
-                aria-label="Add ${game.name} to favorites"
-                aria-pressed="${isSaved}"
-            >
-               <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart text-2xl transition-transform duration-200"
-                style="color: ${isSaved ? '#FF0000' : '#FFFFFF'};">
-                </i>
-
-            </button>
 
             <div class="h-40 bg-purple-100 rounded-lg mb-4 border-2 border-purple-700 flex items-center justify-center overflow-hidden">
             ${gameImageHtml(game, "h-full w-full object-contain")}
@@ -165,46 +165,33 @@ document.addEventListener("DOMContentLoaded", () => {
             </p>
 
             <button class="view-game-btn group relative inline-flex text-purple-800
-               h-12 items-center underline justify-center overflow-hidden font-medium 
+               h-12 items-center underline justify-center overflow-hidden font-medium
                text-neutral-200">
-                
+
                <span> About game</span>
-               
-               <div class="w-0 translate-x-[100%] pl-0 opacity-0 transition-all 
-               duration-200 group-hover:w-5 group-hover:translate-x-0 group-hover:pl-1 
+
+               <div class="w-0 translate-x-[100%] pl-0 opacity-0 transition-all
+               duration-200 group-hover:w-5 group-hover:translate-x-0 group-hover:pl-1
                group-hover:opacity-100">
 
                     <i class="fa-solid fa-arrow-right"></i>
                 </div>
-               
+
             </button>
         `;
-            // Navigate to GameDetails.html
+
+        // Navigate to GameDetails.html
+
             const viewButton = card.querySelector(".view-game-btn");
             viewButton.addEventListener("click", () => {
                 window.location.href = `GameDetails.html?id=${game.id}`;
-            });
-
-            // Toggle favorite & sync with localStorage
-            const heartButton = card.querySelector(".favorite-btn");
-            heartButton.addEventListener("click", () => {
-                const gameId = String(game.id);
-
-                if (favorites.includes(gameId)) {
-                    favorites = favorites.filter(id => id !== gameId);
-                } else {
-                    favorites.push(gameId);
-                }
-
-                saveFavorites();
-                filterGames();
             });
 
             gameList.appendChild(card);
         });
     }
 
-    
+
     if (filterBtn) {
         filterBtn.addEventListener("click", filterGames);
     }
@@ -215,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Allow clicking an active radio button again to uncheck/reset it
+
     allRadios.forEach(radio => {
         radio.addEventListener("click", function () {
             if (this.dataset.wasChecked === "true") {
@@ -228,6 +216,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    
+
     loadGames();
 });

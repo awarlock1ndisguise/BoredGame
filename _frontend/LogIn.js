@@ -11,6 +11,7 @@ const usernameLogin = document.getElementById("navUsername");
 const loginForm = loginDropdown ? loginDropdown.querySelector("form") : null;
 
 // Open and close login dropdown
+
 if (loginBtn && loginDropdown) {
   loginBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -38,6 +39,7 @@ if (loginBtn && loginDropdown) {
 }
 
 // Open and close Add Game dropdown
+
 if (addGameBtn && addNewGame) {
   addGameBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -87,6 +89,7 @@ function applyLoggedInState(username) {
     loginDropdown.querySelector("span").textContent = username;
 
     // Log out
+
     document.getElementById("logoutBtn").addEventListener("click", () => {
       localStorage.removeItem("boredgame_user");
       localStorage.removeItem("boredgame_user_id");
@@ -96,6 +99,7 @@ function applyLoggedInState(username) {
 }
 
 // Restore saved login
+
 const savedUser = localStorage.getItem("boredgame_user");
 
 if (savedUser) {
@@ -103,6 +107,7 @@ if (savedUser) {
 }
 
 // Handle Sign In form submit
+
 if (loginForm) {
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();

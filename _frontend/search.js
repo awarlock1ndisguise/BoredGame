@@ -1,5 +1,6 @@
 let games = [];
 
+// Load games from the database
 
 async function loadGames() {
     try {
@@ -33,6 +34,8 @@ async function loadGames() {
 const search = document.getElementById("gameSearch");
 const gameList = document.getElementById("gameList");
 
+// Display game cards
+
 function showGames() {
     gameList.innerHTML = "";
 
@@ -45,6 +48,8 @@ return matchesSearch;
 
     const oldMessage = document.getElementById("searchMessage");
     if (oldMessage) oldMessage.remove();
+
+// Show message if no games are found
 
     if (results.length === 0 && search.value.trim() !== "") {
         const message = document.createElement("div");
@@ -97,18 +102,18 @@ return matchesSearch;
             </p>
 
             <button class="view-game-btn group relative inline-flex text-purple-800
-               h-12 items-center underline justify-center overflow-hidden font-medium 
+               h-12 items-center underline justify-center overflow-hidden font-medium
                text-neutral-200">
-                
+
                <span> About game</span>
-               
-               <div class="w-0 translate-x-[100%] pl-0 opacity-0 transition-all 
-               duration-200 group-hover:w-5 group-hover:translate-x-0 group-hover:pl-1 
+
+               <div class="w-0 translate-x-[100%] pl-0 opacity-0 transition-all
+               duration-200 group-hover:w-5 group-hover:translate-x-0 group-hover:pl-1
                group-hover:opacity-100">
 
                     <i class="fa-solid fa-arrow-right"></i>
                 </div>
-               
+
             </button>
         `;
 
@@ -123,6 +128,8 @@ return matchesSearch;
         const heartButton = card.querySelector(".favorite-btn");
 
 
+// Add or remove favorites
+
 heartButton.addEventListener("click", () => {
     toggleFavorite(game.id);
 });
@@ -134,6 +141,9 @@ heartButton.addEventListener("click", () => {
 
 const searchToggle = document.getElementById("searchToggle");
 const gameSearch = document.getElementById("gameSearch");
+
+
+// Toggle search bar
 
 searchToggle.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -154,6 +164,8 @@ document.addEventListener("click", (e) => {
         gameSearch.classList.add("hidden");
     }
 });
+
+// Search games by name
 
 let searchTimer;
 

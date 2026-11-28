@@ -3,79 +3,1175 @@
 <html class="scroll-smooth">
   <head>
 
+    <title>BoredGame - Home</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <!-- Fontawsome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                            accent: '#F59E0B'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+
+    <style>
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+      }
+      .animate-float-1 { animation: floatSlow 3.5s ease-in-out infinite; }
+      .animate-float-2 { animation: floatSlow 4s ease-in-out 0.6s infinite; }
+      .animate-float-3 { animation: floatSlow 3.8s ease-in-out 1.2s infinite; }
+    </style>
+
+    <!--
+        '#F5DEB3', // Light Wheat
+        '#5D3FD3', // Dark Purple
+        '#C084FC', // Light Purple
+        '#DFD9D8', // Light Gray
+        '#FFD700', // Gold
+        '#E49B0F', // Dark Gold
+        '#FFFF00' // Neon Yellow
+        '#FFF9A6' // Pale Lemon
+        '#F5DEB3' // Light wheat
+        '#9D00FF' // Electric neon purple
+        '#6A0DAD' // deep royal purple
+        '#120024' // dark violet
+        '#1F003D' // deep indigo purple
+        ' #32174d' // Russian violet/ dark purple
+        '#6c3082' // Eminence (dark maroon-ish purple)
+        '#dcd0ff' // Light Lavander
+                        -->
     </head>
 
-    <body class="bg-[#F5DEB3]">
+    <body class="bg-[#120024]">
 
         <header class="relative z-50">
-            <nav class="fixed top-0 left-0 right-0 z-20 bg-[#5D3FD3] shadow-xl border-b-4 border-[#E49B0F]">
+            <nav class="sticky top-0 left-0 right-0 z-20 bg-[#6A0DAD] shadow-xl
+            border-b-4 border-[#FFFF00]">
 
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
 
-                    <div class="flex items-center justify-left py-8">
-        
-                <a href="#toptop" class ="flex items-center gap-2 h-10 w-10 rounded-full bg-white ">
-                    <span class="text-2xl font-semibold text-[#DFD9D8]">
-                  <img src="" class="w-10 "></img></span></a>
+                <!-- Main container-->
+                <div class="flex items-center justify-between py-6 ">
 
-                <!-- Navigation items-->
-                <ul class= "flex items-center lg:gap-6 md:gap-4 ml-auto">
-
-                    <!-- Search Bar -->
-                     <li><a href="" class="px-7 py-3 rounded-full text-md text-[#DFD9D8] font-medium lg:bg-neutral-700/20 
-                        md:bg-neutral-700/20 lg:hover:bg-white/10 md:hover:bg-[#CF9FFF]  hover:text-[#FFD700] transition-all">
-                         <i class="fa-solid fa-search w-4 lg:text-sm md:text-base text-xl"></i>
-                        <span class="hidden md:inline ">Search</span>
-                     </a>
-                     </li>
-  
-                  <!-- Favourites -->
-                  <li><a href="" class="px-7 py-3 rounded-full text-md text-[#DFD9D8] font-medium lg:bg-neutral-700/20 
-                    md:bg-neutral-700/20 lg:hover:bg-white/10 md:hover:bg-[#CF9FFF]  hover:text-[#FFD700] transition-all">
-                    <i class="fa-solid fa-heart w-4 lg:text-sm md:text-base text-xl "></i> 
-                    <span class="hidden md:inline ">Favorites</span></a>
-                  </li>
-  
-                  <!-- Github -->
-                  <li><a href="https://github.com/awarlock1ndisguise/EasyTrack" target="_blank" class="px-3 py-2 font-semibold pt-4">
-                    <i class="fa-brands fa-github fa-xl text-[#DFD9D8] hover:text-[#FFD700] "></i>
+                    <div class="w-1/3 flex items-center justify-start px-3 sm:px-6">
+                    <a href="FrontPage.html">
+                        <span class="text-2xl font-semibold text-[#DFD9D8]">
+                    <img src="bored game.png" class="w-12 "></img></span>
                     </a>
+
+                    <!-- Website name -->
+                    <h1 class="hidden lg:inline text-2xl font-bold text-white ml-3 ">
+                        BoredGame
+                    </h1>
+                </div>
+                    <!-- All Games -->
+                    <div class="w-1/3 flex justify-center items-center gap-6">
+
+                        <a href="GameLib.html" class="group relative inline-block text-md text-[#DFD9D8]
+                            font-normal hover:text-[#FFFF00] transition-colors">
+
+                        <i class="fa-solid fa-dice w-4 lg:hidden md:hidden text-xl "></i>
+                        <span class="hidden md:inline">All Games</span>
+
+                        <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300
+                         ease-in-out group-hover:w-1/2 group-hover:left-0"></span>
+                         <span class="absolute bottom-0 right-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300
+                        ease-in-out group-hover:w-1/2 group-hover:right-0"></span>
+
+                        </a>
+
+                  <!-- Favourites -->
+
+                    <a href="favorites.html" class="group relative inline-block text-md text-[#DFD9D8]
+                    font-normal hover:text-[#FFFF00] transition-colors">
+
+                        <i class="fa-solid fa-heart w-4 text-lg md:hidden lg:hidden"></i>
+                        <span class="hidden md:inline">Favorites</span>
+
+                        <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300
+                         ease-in-out group-hover:w-1/2 group-hover:left-0"></span>
+
+                        <span class="absolute bottom-0 right-1/2 w-0 h-0.5 bg-[#FFFF00] transition-all duration-300
+                        ease-in-out group-hover:w-1/2 group-hover:right-0"></span>
+                    </a>
+                  </div>
+
+                <ul class= "w-1/3 flex justify-end items-center px-3">
+
+                  <!-- Sign in -->
+                  <div class="relative inline-block">
+
+                    <button
+                      id="loginDropdownLink"
+                      type="button"
+                      class="flex items-center gap-2 font-semibold text-[#DFD9D8] hover:text-[#FFFF00]
+                       transition-colors cursor-pointer group focus:outline-none"
+                      aria-expanded="false"
+                    >
+                      <span class="flex items-center justify-center w-8 h-8
+                    ">
+                        <i class="fa-solid fa-user text-sm"></i>
+                      </span>
+                      <span id="navUsername" class="hidden lg:inline">Log In</span>
+
+                      <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"
+                      id="loginChevron"></i>
+                    </button>
+
+                    <!-- Dropdown Card -->
+                    <div
+                        id="loginDropdown"
+                        class="hidden absolute right-0 top-12 z-50 w-64 p-4 border-4 border-[#FFFF00]
+                        bg-[#000000] shadow-2xl transition-all shadow-[6px_6px_1px_#9D00FF]"
+                    >
+
+                      <form class="space-y-3">
+                        <div>
+                          <!-- Username -->
+                          <label for="username" class="block text-xs font-bold font-mono uppercase
+                          text-[#FFFF00] mb-1 drop-shadow-[2px_2px_0px_#9D00FF]">
+                            Username</label>
+                          <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter username"
+                            class="w-full font-mono font-semibold px-3 py-1.5 text-xs rounded-lg bg-white/10 border border-white/20
+                            text-[#FFFF00] placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-[#FFD700] uppercase"
+                          >
+                        </div>
+                        <!-- Password -->
+                        <div>
+                          <label for="password" class="block text-xs font-bold font-mono text-[#FFFF00]
+                          mb-1 drop-shadow-[2px_2px_0px_#9D00FF]">Password</label>
+                          <input
+                            type="password"
+                            id="password"
+                            placeholder="••••••••"
+                            class="w-full px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/10 uppercase border border-white/20
+                            text-[#FFFF00] placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-[#FFD700]">
+                        </div>
+                        <!-- Submit sign in -->
+                        <button
+                          type="submit"
+                          id="submitLogin"
+                          class="w-full py-2 text-sm font-semibold text-black bg-[#FFFF00]
+                          hover:bg-[#e6c200] rounded-lg transition-colors shadow-md"
+                        >
+                          Sign In
+                        </button>
+                      </form>
+                    </div>
+                  </div>
                   </li>
-                </ul>
             </div>
               </div>
             </div>
           </nav>
-           
         </header>
 
+        <!-- Body of the web -->
+
+        <main class="py-2 sm:block px-4 min-h-screen ">
+
+            <!-- Welcome banner : hidden-->
+          <div id="welcomeBanner" class=" hidden flex justify-center items-center py-5 tracking-widest">
+            <h1 class="text-3xl sm:text-4xl text-[#9D00FF] font-black uppercase
+            drop-shadow-[2px_2px_0px_#FFFF00]
+            underline underline-[#9D00FF] underline-offset-4
+            ">Welcome
+            <span id="display-username"class="underline"></span> ! </h1>
+          </div>
+
+          <!-- Filter and game pics -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 w-full py-3
+          font-mono">
+
+            <div class="bg-[#32174d] border-4 border-[#FFFF00] shadow-[8px_8px_0px_#9D00FF]
+             flex flex-col justify-between">
+
+                <!-- Window Title Bar -->
+                <div class="bg-gradient-to-r from-[#6A0DAD] via-[#9D00FF] to-[#6A0DAD] border-b-4 border-[#FFFF00] px-4 py-2 flex items-center justify-between">
+                    <span class="text-[#FFFF00] font-black uppercase tracking-widest text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-dice text-white"></i> GAME_FINDER.EXE
+                    </span>
+                    <div class="flex gap-1.5">
+                        <span class="w-4 h-4 bg-[#FFF9A6] border-2 border-black text-black text-[10px] font-bold
+                        flex items-center justify-center">_</span>
+                        <span class="w-4 h-4 bg-[#FFFF00] border-2 border-black text-black text-[10px] font-bold
+                        flex items-center justify-center">X</span>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <!-- Header & Search Section -->
+                    <div>
+                        <h1 class="text-xl sm:text-2xl text-[#FFFF00] font-black uppercase tracking-wide
+                        drop-shadow-[2px_2px_0px_#9D00FF]">
+                            &gt; What boardgame are we looking for today?_
+                        </h1>
+
+                        <div id="libraryRedirect" class="mt-3 bg-black/80 border-2 border-[#FFFF00] px-3 py-2.5 shadow-[4px_4px_0px_#9D00FF] flex flex-wrap items-center justify-between gap-3">
+                          <p class="text-[#FFF9A6] text-xs font-bold">
+                              <span class="text-[#FFFF00]">[NOTE]:</span> Search by title in the Library:
+                          </p>
+                          <a
+                              href="GameLib.html"
+                              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFFF00] text-black font-black uppercase text-xs border-2 border-white shadow-[2px_2px_0px_#9D00FF] hover:bg-white hover:border-[#FFFF00] active:translate-x-[2px] active:translate-y-[2px] transition-all cursor-pointer"
+                          >
+                              <i class="fa-solid fa-book-open"></i> Library →
+                          </a>
+                      </div>
+                  </div>
+
+                    <!-- Divider -->
+                    <div class="flex items-center gap-2 my-1">
+                        <div class="h-1 flex-1 bg-[#9D00FF] border-y border-[#FFFF00]"></div>
+                        <span class="px-2 py-1 bg-[#FFFF00] text-black font-black uppercase tracking-widest border-2
+                        border-white shadow-[3px_3px_0px_#9D00FF]">
+                            OR FILTER BY
+                        </span>
+                        <div class="h-1 flex-1 bg-[#9D00FF] border-y border-[#FFFF00]"></div>
+                    </div>
+
+                    <!-- Filter Options -->
+                    <div class="space-y-6 bg-black/60 p-4 border-2 border-dashed border-[#9D00FF]">
+
+                        <!-- Players List -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-black text-white uppercase tracking-wider bg-[#6A0DAD] px-2 py-0.5 border
+                            border-[#FFFF00]">
+                                Players:
+                            </span>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="players" value="1-3" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                active:translate-y-[2px] transition-all">
+                                    1-3 people
+                                </span>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="players" value="4-6" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] active:translate-y-[2px]
+                                transition-all">
+                                    4-6 people
+                                </span>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="players" value="7+" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                active:translate-y-[2px] transition-all">
+                                    7+ people
+                                </span>
+                            </label>
+                        </div>
+                        <!-- Game Type -->
+                        <div class="flex flex-wrap items-center gap-3">
+                          <span class="font-black text-white uppercase tracking-wider bg-[#6A0DAD] px-2 py-0.5 border
+                          border-[#FFFF00]">
+                              Game Type:
+                          </span>
+
+                          <label class="cursor-pointer">
+                              <input type="radio" name="GameType" value="Mystery" class="peer sr-only" />
+                              <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                              shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                              peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                              active:translate-y-[2px] transition-all">
+                                  Mystery
+                              </span>
+                          </label>
+
+                          <label class="cursor-pointer">
+                              <input type="radio" name="GameType" value="Strategy" class="peer sr-only" />
+                              <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                              shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                              peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                              active:translate-y-[2px] transition-all">
+                                 Strategy
+                              </span>
+                          </label>
+
+                          <label class="cursor-pointer">
+                              <input type="radio" name="GameType" value="Card" class="peer sr-only" />
+                              <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                              shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                               peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                               active:translate-y-[2px] transition-all">
+                                  Card
+                              </span>
+                          </label>
+
+                          <label class="cursor-pointer">
+                            <input type="radio" name="GameType" value="Family" class="peer sr-only" />
+                            <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                            shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                             peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                             active:translate-y-[2px] transition-all">
+                                Family
+                            </span>
+                        </label>
+
+                        <label class="cursor-pointer">
+                          <input type="radio" name="GameType" value="Party" class="peer sr-only" />
+                          <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                          shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                           peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                           active:translate-y-[2px] transition-all">
+                              Party
+                          </span>
+                      </label>
+
+                      <label class="cursor-pointer">
+                        <input type="radio" name="GameType" value="Cooperative" class="peer sr-only" />
+                        <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                        shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                         peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                         active:translate-y-[2px] transition-all">
+                            Cooperative
+                        </span>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="GameType" value="Trivia" class="peer sr-only" />
+                      <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                      shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                       peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                       active:translate-y-[2px] transition-all">
+                          Trivia
+                      </span>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="GameType" value="Dexterity" class="peer sr-only" />
+                    <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                    shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                     peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                     active:translate-y-[2px] transition-all">
+                        Dexterity
+                    </span>
+                </label>
+                      </div>
+
+                        <!-- Duration List -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-black text-white uppercase tracking-wider bg-[#6A0DAD] px-2 py-0.5 border
+                            border-[#FFFF00]">
+                                Duration:
+                            </span>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="Duration" value="0-30" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                                peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                active:translate-y-[2px] transition-all">
+                                    0-30 mins
+                                </span>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="Duration" value="31-60" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                                peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                active:translate-y-[2px] transition-all">
+                                    31-60 mins
+                                </span>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="Duration" value="61+" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1 bg-[#FFF9A6] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF] peer-checked:text-[#FFFF00]
+                                 peer-checked:border-[#FFFF00] peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                 active:translate-y-[2px] transition-all">
+                                    61+ mins
+                                </span>
+                            </label>
+                        </div>
+
+                        <div id="submit_game" class="flex items-center justify-center h-10 px-4 rounded-sm bg-[#9D00FF]
+                        text-[#FFFF00] uppercase underli font-bold border-4 border-black
+                        shadow-[4px_4px_0px_#FFFF00] hover:bg-[#FFFF00] hover:text-black hover:shadow-[4px_4px_0px_#9D00FF]
+                        active:translate-x-[4px] active:translate-y-[4px] active:shadow-none
+                        transition-all cursor-pointer ">
+                            Find game
+          </div>
+
+                    </div>
+                </div>
+          </div>
+
+          <!-- Pictures -->
+<div class="flex justify-center items-center py-12 sm:py-24">
+
+  <div class="group relative w-64 h-64 flex justify-center
+  items-center cursor-pointer">
+
+    <!-- Moose Master -->
+    <div class="relative z-10 animate-float-1 transition-transform duration-300 ease-out
+    group-hover:-translate-y-4 group-hover:scale-105">
+      <img
+        class="w-80 sm:w-80 h-auto drop-shadow-[6px_6px_0px_#FFFF00]"
+        src="MooseMaster.png"
+        alt="Moose Master"
+      >
+    </div>
+
+    <!-- Uno -->
+    <div class="absolute -top-28 -left-16 z-20 animate-float-2 transition-all duration-300 ease-out
+    -rotate-12 group-hover:-rotate-[18deg] group-hover:-translate-x-5 group-hover:-translate-y-2
+    hover:!z-40 hover:!scale-110">
+      <img
+        class="w-36 sm:w-40 h-auto drop-shadow-[5px_5px_0px_#FFFF00]"
+        src="Uno.png"
+        alt="Uno"
+      >
+    </div>
+
+    <!-- Jenga -->
+    <div class="absolute -bottom-16 -right-16 z-30 animate-float-3 transition-all duration-300 ease-out
+    rotate-12 group-hover:rotate-[18deg] group-hover:translate-x-5 group-hover:-translate-y-2 hover:!z-40
+    hover:!scale-110">
+      <img
+        class="w-60 sm:w-44 h-auto drop-shadow-[2px_2px_0px_#FFFF00]"
+        src="Jenga.png"
+        alt="Jenga"
+      >
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Card appear here -->
+<div id="gameList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full mt-6 font-mono">
+  <!-- Filtered game cards will appear here -->
+</div>
+
+<!-- Add more games button -->
+  <button
+    id="addGameBtn"
+    type="button"
+    aria-label="Add new boardgame"
+    class="group fixed bottom-6 sm:right-12 right-8 z-50 flex items-center justify-center w-14 h-14 rounded-full
+           bg-[#FFFF00] text-black border-4 border-black shadow-[5px_5px_0px_#9D00FF]
+          hover:bg-[#9D00FF] hover:text-[#FFFF00] hover:border-[#FFFF00] hover:shadow-[5px_5px_0px_#FFFF00]
+          active:translate-x-[2px] active:translate-y-[2px] transition-all cursor-pointer font-mono">
+   <!-- Icon -->
+    <i class="fa-solid fa-plus text-2xl transition-transform duration-300 group-hover:rotate-90"></i>
+
+    <!-- Hover -->
+    <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200
+                absolute right-16 bottom-0 whitespace-nowrap px-3 py-1 bg-[#32174d] text-[#FFFF00]
+                text-xs font-black uppercase tracking-wider border-2 border-[#FFFF00]
+                shadow-[3px_3px_0px_#9D00FF]">
+      + Add Game
+    </span>
+  </button>
+
+  <!-- Add Game Form -->
+  <div id="addNewGame"
+          class="fixed right-28 bottom-16 z-50 max-w-2xl max-h-[85vh] p-4 rounded-sm
+                      bg-black border border-[#9D00FF] border-4 shadow-2xl
+                      transition-all
+                      shadow-[5px_5px_0px_#FFFF00]"
+                    >
+                    <h1 class="text-lg sm:text-xl text-[#FFFF00] font-black uppercase tracking-wide
+                        drop-shadow-[2px_2px_0px_#9D00FF] p-4">
+                            &plus; What new boardgames are we adding today?...
+                        </h1>
+
+
+                        <!-- The container with every entry field-->
+                      <div class="space-y-4 bg-black/60 p-2 border-2 border-dashed border-[#FFF9A6]">
+
+                        <form class="space-y-3 ">
+                          <div class="flex items-center gap-4">
+
+                            <!-- Gamename -->
+                            <div class="flex items-center justify-center shrink-0 rounded-tl-xl h-10
+                                        px-4 bg-[#FFF9A6]
+                                        text-black uppercase font-bold font-mono border-2 border-black
+                                        drop-shadow-[3px_3px_0px_#9D00FF]">
+                              Gamename:
+                            </div>
+
+                            <input
+                              type="text"
+                              id="game_name"
+                              placeholder="e.g. Catan"
+                              required
+                              class="flex px-3 py-2 bg-black text-[#FFF9A6] placeholder-[#9D00FF] font-mono font-bold
+                                     text-sm border-2 border-[#FFFF00] shadow-[3px_3px_0px_#9D00FF]
+                                     focus:outline-none focus:bg-[#1f003d] focus:border-white"
+                            />
+
+                          </div>
+
+                        </form>
+
+
+                        <!-- Add Min Players -->
+
+                        <div class="flex flex-wrap items-center gap-2">
+
+                        <div class="shrink-0 flex justify-center items-center h-10 w-fit bg-[#FFF9A6]
+                        border border-black border-2
+                        drop-shadow-[3px_3px_0px_#9D00FF]
+                          ">
+                          <div class="py-3 p-3 uppercase font-bold font-mono">
+                               Min Players:
+                          </div>
+                      </div>
+                      <div class="flex flex-wrap gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="minPlayers" value="1" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                                peer-checked:border-black peer-checked:border-4
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                active:translate-y-[2px] transition-all">
+                                    1
+                                </span>
+                            </label>
+
+                            <label class="cursor-pointer">
+                              <input type="radio" name="minPlayers" value="2" class="peer sr-only" />
+                              <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                              shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                              peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                              peer-checked:border-black peer-checked:border-4
+                              peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                              active:translate-y-[2px] transition-all">
+                                  2
+                              </span>
+                          </label>
+
+                          <label class="cursor-pointer">
+                            <input type="radio" name="minPlayers" value="3" class="peer sr-only" />
+                            <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                            shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                            peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                            peer-checked:border-black peer-checked:border-4
+                            peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                            active:translate-y-[2px] transition-all">
+                                3
+                            </span>
+                        </label>
+
+                        <label class="cursor-pointer">
+                          <input type="radio" name="minPlayers" value="4" class="peer sr-only" />
+                          <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                          shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                          peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                          peer-checked:border-black peer-checked:border-4
+                          peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                          active:translate-y-[2px] transition-all">
+                              4
+                          </span>
+                      </label>
+
+                      <label class="cursor-pointer">
+                        <input type="radio" name="minPlayers" value="5" class="peer sr-only" />
+                        <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                        shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                        peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                        peer-checked:border-black peer-checked:border-4
+                        peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                        active:translate-y-[2px] transition-all">
+                            5
+                        </span>
+                    </label>
+                          </div>
+                        </div>
+
+                        <!-- Max Players-->
+                        <div class="flex flex-wrap items-center gap-2">
+
+                          <div class="shrink-0 flex justify-center items-center h-10 w-fit bg-[#FFF9A6]
+                          border border-black border-2
+                          drop-shadow-[3px_3px_0px_#9D00FF]
+                            ">
+                            <div class="py-3 p-3 uppercase font-bold font-mono">
+                                 Max Players:
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                              <label class="cursor-pointer">
+                                  <input type="radio" name="maxPlayers" value="2" class="peer sr-only" />
+                                  <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                  shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                  peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                                  peer-checked:border-black peer-checked:border-4
+                                  peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                  active:translate-y-[2px] transition-all">
+                                      2
+                                  </span>
+                              </label>
+
+                              <label class="cursor-pointer">
+                                <input type="radio" name="maxPlayers" value="3" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                                peer-checked:border-black peer-checked:border-4
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                active:translate-y-[2px] transition-all">
+                                    3
+                                </span>
+                            </label>
+
+                            <label class="cursor-pointer">
+                              <input type="radio" name="maxPlayers" value="4" class="peer sr-only" />
+                              <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                              shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                              peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                              peer-checked:border-black peer-checked:border-4
+                              peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                              active:translate-y-[2px] transition-all">
+                                  4
+                              </span>
+                          </label>
+
+                          <label class="cursor-pointer">
+                            <input type="radio" name="maxPlayers" value="5" class="peer sr-only" />
+                            <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                            shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                            peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                            peer-checked:border-black peer-checked:border-4
+                            peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                            active:translate-y-[2px] transition-all">
+                                5
+                            </span>
+                        </label>
+
+                        <label class="cursor-pointer">
+                          <input type="radio" name="maxPlayers" value="6" class="peer sr-only" />
+                          <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                          shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                          peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                          peer-checked:border-black peer-checked:border-4
+                          peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                          active:translate-y-[2px] transition-all">
+                              6
+                          </span>
+                      </label>
+
+                      <label class="cursor-pointer">
+                        <input type="radio" name="maxPlayers" value="7" class="peer sr-only" />
+                        <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                        shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                        peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                        peer-checked:border-black peer-checked:border-4
+                        peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                        active:translate-y-[2px] transition-all">
+                            7
+                        </span>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="maxPlayers" value="8" class="peer sr-only" />
+                      <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                      shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                      peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                      peer-checked:border-black peer-checked:border-4
+                      peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                      active:translate-y-[2px] transition-all">
+                          8
+                      </span>
+                    </label>
+
+
+                      <label class="cursor-pointer">
+                        <input type="radio" name="maxPlayers" value="9" class="peer sr-only" />
+                        <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                        shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                        peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                        peer-checked:border-black peer-checked:border-4
+                        peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                        active:translate-y-[2px] transition-all">
+                            9
+                        </span>
+                      </label>
+
+                      <label class="cursor-pointer">
+                        <input type="radio" name="maxPlayers" value="10" class="peer sr-only" />
+                        <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                        shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                        peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                        peer-checked:border-black peer-checked:border-4
+                        peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                        active:translate-y-[2px] transition-all">
+                            10
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                        <!-- Add Duration -->
+
+                        <div class="flex flex-wrap items-center gap-2">
+
+                          <div class="flex justify-center items-center h-10 w-fit bg-[#FFF9A6]
+                          border border-black border-2
+                          drop-shadow-[3px_3px_0px_#9D00FF]
+                            ">
+                            <div class="py-3 p-2 uppercase font-bold font-mono">
+                                 Duration:
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                              <label class="cursor-pointer">
+                                  <input type="radio" name="Duration" value="0-30" class="peer sr-only" />
+                                  <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                  shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                  peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                                  peer-checked:border-black peer-checked:border-4
+                                  peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                  active:translate-y-[2px] transition-all">
+                                      0 - 30 Minutes
+                                  </span>
+                              </label>
+
+                              <label class="cursor-pointer">
+                                  <input type="radio" name="Duration" value="31-60" class="peer sr-only" />
+                                  <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                  shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                  peer-checked:border-black peer-checked:border-4
+                                  peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                  peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] active:translate-y-[2px]
+                                  transition-all">
+                                      31 - 60 Minutes
+                                  </span>
+                              </label>
+
+                              <label class="cursor-pointer">
+                                  <input type="radio" name="Duration" value="61+" class="peer sr-only" />
+                                  <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                  shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                  peer-checked:border-black peer-checked:border-4
+                                  peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                  peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                  active:translate-y-[2px] transition-all">
+                                      61+ Minutes
+                                  </span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <!-- Add Game type -->
+
+                        <div class="flex flex-col sm:flex-row sm:items-start gap-3 ">
+
+                          <div class="shrink-0 flex justify-center items-center h-10 w-fit bg-[#FFF9A6]
+                          border border-black border-2
+                          drop-shadow-[3px_3px_0px_#9D00FF]
+                            ">
+                            <div class="py-4 p-3 uppercase font-bold font-mono">
+                                Game Type:
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                              <label class="cursor-pointer">
+                                  <input type="radio" name="GameType" value="Mystery" class="peer sr-only" />
+                                  <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                  shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                  peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00] peer-checked:border-black
+                                  peer-checked:border-black peer-checked:border-4
+                                  peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                  active:translate-y-[2px] transition-all">
+                                      Mystery
+                                  </span>
+                              </label>
+
+                              <label class="cursor-pointer">
+                                  <input type="radio" name="GameType" value="Strategy" class="peer sr-only" />
+                                  <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                  shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                  peer-checked:border-black peer-checked:border-4
+                                  peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                  peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px] active:translate-y-[2px]
+                                  transition-all">
+                                      Strategy
+                                  </span>
+                              </label>
+
+                              <label class="cursor-pointer">
+                                  <input type="radio" name="GameType" value="Card" class="peer sr-only" />
+                                  <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                  shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                  peer-checked:border-black peer-checked:border-4
+                                  peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                  peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                  active:translate-y-[2px] transition-all">
+                                      Card
+                                  </span>
+                              </label>
+
+                              <label class="cursor-pointer">
+                                <input type="radio" name="GameType" value="Family" class="peer sr-only" />
+                                <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                                shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                                peer-checked:border-black peer-checked:border-4
+                                peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                                peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                                active:translate-y-[2px] transition-all">
+                                    Family
+                                </span>
+                            </label>
+
+                            <label class="cursor-pointer">
+                              <input type="radio" name="GameType" value="Party" class="peer sr-only" />
+                              <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                              shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                              peer-checked:border-black peer-checked:border-4
+                              peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                              peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                              active:translate-y-[2px] transition-all">
+                                  Party
+                              </span>
+                          </label>
+
+                          <label class="cursor-pointer">
+                            <input type="radio" name="GameType" value="Cooperative" class="peer sr-only" />
+                            <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                            shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                            peer-checked:border-black peer-checked:border-4
+                            peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                            peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                            active:translate-y-[2px] transition-all">
+                                Cooperative
+                            </span>
+                        </label>
+
+                        <label class="cursor-pointer">
+                          <input type="radio" name="GameType" value="Trivia" class="peer sr-only" />
+                          <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                          shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                          peer-checked:border-black peer-checked:border-4
+                          peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                          peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                          active:translate-y-[2px] transition-all">
+                              Trivia
+                          </span>
+                      </label>
+
+                      <label class="cursor-pointer">
+                        <input type="radio" name="GameType" value="Dexterity" class="peer sr-only" />
+                        <span class="inline-block px-3 py-1.5 bg-[#dcd0ff] text-black font-bold border-2 border-black
+                        shadow-[3px_3px_0px_#9D00FF] hover:bg-white peer-checked:bg-[#9D00FF]
+                        peer-checked:border-black peer-checked:border-4
+                        peer-checked:text-[#FFFF00] peer-checked:border-[#FFFF00]
+                        peer-checked:shadow-[3px_3px_0px_#FFFF00] active:translate-x-[2px]
+                        active:translate-y-[2px] transition-all">
+                            Dexterity
+                        </span>
+                    </label>
+                  </div>
+                </div>
+
+
+                          <div class="flex items-center gap-3">
+
+
+                            <label class="flex items-center justify-center shrink-0
+                            h-10 px-4 bg-[#FFF9A6]
+                            text-black uppercase font-bold font-mono border-2 border-black
+                            drop-shadow-[3px_3px_0px_#9D00FF] cursor-pointer">
+                              Country of origin:
+                            </label>
+
+                            <!-- Add Country -->
+                        <input list="countries"
+                                id="country_search"
+                                name="country"
+                                placeholder="e.g. Albania"
+                                class="flex px-3 py-2 bg-black text-[#FFF9A6] placeholder-[#9D00FF] font-mono font-bold
+                                text-sm border-2 border-[#FFFF00] shadow-[3px_3px_0px_#9D00FF]
+                                focus:outline-none focus:bg-[#1f003d] focus:border-white">
+
+                        <datalist id="countries">
+                            <option value="I dont know">
+                            <option value="Afghanistan">
+                            <option value="Albania">
+                            <option value="Algeria">
+                            <option value="Andorra">
+                            <option value="Angola">
+                            <option value="Antigua and Barbuda">
+                            <option value="Argentina">
+                            <option value="Armenia">
+                            <option value="Australia">
+                            <option value="Austria">
+                            <option value="Azerbaijan">
+                            <option value="Bahamas">
+                            <option value="Bahrain">
+                            <option value="Bangladesh">
+                            <option value="Barbados">
+                            <option value="Belarus">
+                            <option value="Belgium">
+                            <option value="Belize">
+                            <option value="Benin">
+                            <option value="Bhutan">
+                            <option value="Bolivia">
+                            <option value="Bosnia and Herzegovina">
+                            <option value="Botswana">
+                            <option value="Brazil">
+                            <option value="Brunei">
+                            <option value="Bulgaria">
+                            <option value="Burkina Faso">
+                            <option value="Burundi">
+                            <option value="Cabo Verde">
+                            <option value="Cambodia">
+                            <option value="Cameroon">
+                            <option value="Canada">
+                            <option value="Central African Republic">
+                            <option value="Chad">
+                            <option value="Chile">
+                            <option value="China">
+                            <option value="Colombia">
+                            <option value="Comoros">
+                            <option value="Congo (Congo-Brazzaville)">
+                            <option value="Costa Rica">
+                            <option value="Croatia">
+                            <option value="Cuba">
+                            <option value="Cyprus">
+                            <option value="Czechia (Czech Republic)">
+                            <option value="Democratic Republic of the Congo">
+                            <option value="Denmark">
+                            <option value="Djibouti">
+                            <option value="Dominica">
+                            <option value="Dominican Republic">
+                            <option value="Ecuador">
+                            <option value="Egypt">
+                            <option value="El Salvador">
+                            <option value="Equatorial Guinea">
+                            <option value="Eritrea">
+                            <option value="Estonia">
+                            <option value="Eswatini">
+                            <option value="Ethiopia">
+                            <option value="Fiji">
+                            <option value="Finland">
+                            <option value="France">
+                            <option value="Gabon">
+                            <option value="Gambia">
+                            <option value="Georgia">
+                            <option value="Germany">
+                            <option value="Ghana">
+                            <option value="Greece">
+                            <option value="Grenada">
+                            <option value="Guatemala">
+                            <option value="Guinea">
+                            <option value="Guinea-Bissau">
+                            <option value="Guyana">
+                            <option value="Haiti">
+                            <option value="Holy See">
+                            <option value="Honduras">
+                            <option value="Hungary">
+                            <option value="Iceland">
+                            <option value="India">
+                            <option value="Indonesia">
+                            <option value="Iran">
+                            <option value="Iraq">
+                            <option value="Ireland">
+                            <option value="Israel">
+                            <option value="Italy">
+                            <option value="Jamaica">
+                            <option value="Japan">
+                            <option value="Jordan">
+                            <option value="Kazakhstan">
+                            <option value="Kenya">
+                            <option value="Kiribati">
+                            <option value="Kuwait">
+                            <option value="Kyrgyzstan">
+                            <option value="Laos">
+                            <option value="Latvia">
+                            <option value="Lebanon">
+                            <option value="Lesotho">
+                            <option value="Liberia">
+                            <option value="Libya">
+                            <option value="Liechtenstein">
+                            <option value="Lithuania">
+                            <option value="Luxembourg">
+                            <option value="Madagascar">
+                            <option value="Malawi">
+                            <option value="Malaysia">
+                            <option value="Maldives">
+                            <option value="Mali">
+                            <option value="Malta">
+                            <option value="Marshall Islands">
+                            <option value="Mauritania">
+                            <option value="Mauritius">
+                            <option value="Mexico">
+                            <option value="Micronesia">
+                            <option value="Moldova">
+                            <option value="Monaco">
+                            <option value="Mongolia">
+                            <option value="Montenegro">
+                            <option value="Morocco">
+                            <option value="Mozambique">
+                            <option value="Myanmar">
+                            <option value="Namibia">
+                            <option value="Nauru">
+                            <option value="Nepal">
+                            <option value="Netherlands">
+                            <option value="New Zealand">
+                            <option value="Nicaragua">
+                            <option value="Niger">
+                            <option value="Nigeria">
+                            <option value="North Korea">
+                            <option value="North Macedonia">
+                            <option value="Norway">
+                            <option value="Oman">
+                            <option value="Pakistan">
+                            <option value="Palau">
+                            <option value="Palestine State">
+                            <option value="Panama">
+                            <option value="Papua New Guinea">
+                            <option value="Paraguay">
+                            <option value="Peru">
+                            <option value="Philippines">
+                            <option value="Poland">
+                            <option value="Portugal">
+                            <option value="Qatar">
+                            <option value="Romania">
+                            <option value="Russia">
+                            <option value="Rwanda">
+                            <option value="Saint Kitts and Nevis">
+                            <option value="Saint Lucia">
+                            <option value="Saint Vincent and the Grenadines">
+                            <option value="Samoa">
+                            <option value="San Marino">
+                            <option value="Sao Tome and Principe">
+                            <option value="Saudi Arabia">
+                            <option value="Senegal">
+                            <option value="Serbia">
+                            <option value="Seychelles">
+                            <option value="Sierra Leone">
+                            <option value="Singapore">
+                            <option value="Slovakia">
+                            <option value="Slovenia">
+                            <option value="Solomon Islands">
+                            <option value="Somalia">
+                            <option value="South Africa">
+                            <option value="South Korea">
+                            <option value="South Sudan">
+                            <option value="Spain">
+                            <option value="Sri Lanka">
+                            <option value="Sudan">
+                            <option value="Suriname">
+                            <option value="Sweden">
+                            <option value="Switzerland">
+                            <option value="Syria">
+                            <option value="Tajikistan">
+                            <option value="Tanzania">
+                            <option value="Thailand">
+                            <option value="Timor-Leste">
+                            <option value="Togo">
+                            <option value="Tonga">
+                            <option value="Trinidad and Tobago">
+                            <option value="Tunisia">
+                            <option value="Turkey">
+                            <option value="Turkmenistan">
+                            <option value="Tuvalu">
+                            <option value="Uganda">
+                            <option value="Ukraine">
+                            <option value="United Arab Emirates">
+                            <option value="United Kingdom">
+                            <option value="United States">
+                            <option value="Uruguay">
+                            <option value="Uzbekistan">
+                            <option value="Vanuatu">
+                            <option value="Venezuela">
+                            <option value="Vietnam">
+                            <option value="Yemen">
+                            <option value="Zambia">
+                            <option value="Zimbabwe">
+                          </datalist>
+                        </div>
+
+                          <!-- Add Description -->
+
+                          <div class="flex items-center gap-4">
+
+
+                            <div class="flex items-center justify-center h-10 px-4 bg-[#FFF9A6]
+                                        text-black uppercase font-bold font-mono border-2 border-black
+                                        drop-shadow-[3px_3px_0px_#9D00FF]">
+                              Description:
+                            </div>
+
+
+                            <input
+                              type="text"
+                              id="game_decription"
+                              placeholder="e.g. A game about cards"
+                              required
+                              class="flex-1 px-3 py-2 bg-black text-[#FFF9A6] placeholder-[#9D00FF] font-mono font-bold
+                                     text-sm border-2 border-[#FFFF00] shadow-[3px_3px_0px_#9D00FF]
+                                     focus:outline-none focus:bg-[#1f003d] focus:border-white"
+                            />
+
+                          </div>
+                      <!-- Add Rules -->
+
+                      <div class="flex items-center gap-4">
+
+
+                        <div class="flex items-center justify-center h-10 px-4 rounded-bl-xl bg-[#FFF9A6]
+                                    text-black uppercase font-bold font-mono border-2 border-black
+                                    drop-shadow-[3px_3px_0px_#9D00FF]">
+                          Rules:
+                        </div>
+
+
+                        <input
+                          type="text"
+                          id="game_rules"
+                          placeholder="e.g. Everyone starts with 5 cards"
+                          required
+                          class="flex-1 px-3 py-2 bg-black text-[#FFF9A6] placeholder-[#9D00FF] font-mono font-bold
+                                 text-sm border-2 border-[#FFFF00] shadow-[3px_3px_0px_#9D00FF]
+                                 focus:outline-none focus:bg-[#1f003d] focus:border-white"
+                        />
+
+                      </div>
+                        <div class="flex justify-center items-center py-1">
+                          <!-- Add game -->
+
+                          <div id="add_game_btn" class="flex items-center justify-center h-10 px-4 rounded-sm bg-[#9D00FF]
+                                      text-[#FFFF00] uppercase underli font-bold border-4 border-black
+                                      shadow-[4px_4px_0px_#FFFF00] hover:bg-[#FFFF00] hover:text-black hover:shadow-[4px_4px_0px_#9D00FF]
+                                      active:translate-x-[4px] active:translate-y-[4px] active:shadow-none
+                                      transition-all cursor-pointer ">
+                            Add game
+                        </div>
+
+
+                      </div>
+
+
+                  </div>
+
+      </div>
+    </main>
+<script src="LogIn.js"></script>
+<script src="gameUtils.js"></script>
+<script src="FilterSearch.js"></script>
+<script src="addGame.js"></script>
+</body>
 </html>

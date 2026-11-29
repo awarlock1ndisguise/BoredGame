@@ -1,8 +1,8 @@
-# <img src="bored-game.png" width="35"> BoredGame
-![Static Badge](https://img.shields.io/badge/License-MIT-purple)
+# <img src="_frontend/bored game.png" width="60"> BoredGame
+![Static Badge](https://img.shields.io/badge/License-MIT-darkviolet)
 ![Static Badge](https://img.shields.io/badge/Python-3.13.5-yellow)
-![Static Badge](https://img.shields.io/badge/Flask-3.1.3-black)
-![Static Badge](https://img.shields.io/badge/Microsoft-SQL-lightgrey)
+![Static Badge](https://img.shields.io/badge/Flask-3.1.3-lightgray)
+![Static Badge](https://img.shields.io/badge/Microsoft-SQL-darkred)
 ![Static Badge](https://img.shields.io/badge/Database%20Design-2026-violet)
 
 > Find new boardgames to play with your friends
@@ -22,6 +22,40 @@ https://github.com/user-attachments/assets/de1984cf-f338-459c-b1b4-3951ee691b69
 ___
 ## 📁 Project Structure
 
+```
+BoredGame/
+├── README.md
+├── LICENSE                         ## MIT License
+├── .gitignore                      ## dependancies
+├── _backend/                       ## Backend python connected to the database
+│   ├── app.py
+│   ├── db.py
+│   └── requirements.txt 
+├── _frontend/                      ## Frontend of the website 
+│   ├── FrontPage.html
+│   ├── GameLib.html
+│   ├── GameDetails.html
+│   ├── favorites.html
+│   ├── FilterSearch.js
+│   ├── LogIn.js
+│   ├── Review.js
+│   ├── addGame.js
+│   ├── favorites.js
+│   ├── gameDetails.js
+│   ├── gameUtils.js
+│   ├── search.js
+│   ├── IMAGES/                       ## Database Game Pictures
+│   │   └── GAMES/
+│   ├── Jenga.png
+│   ├── MooseMaster.png
+│   ├── Uno.png
+│   └── bored game.png                ## LOGO
+└── Database SQL CODE/                ## SQL Database
+    ├── CreateTables.sql
+    ├── Database.SQL
+    ├── Nash_Update.sql
+    └── try theo.SQL
+```
 ___
 
 ## 🛠️ How to set it up
